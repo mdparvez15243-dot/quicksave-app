@@ -47,12 +47,10 @@
         }
         .btn-green {
             background-color: #28a745;
-            display: block;
-            text-decoration: none;
-            color: white;
-            padding: 14px;
-            border-radius: 10px;
-            font-weight: bold;
+            margin-top: 10px;
+        }
+        .btn-orange {
+            background-color: #e67e22;
             margin-top: 10px;
         }
         #result-box {
@@ -73,13 +71,13 @@
 
     <div class="card">
         <input type="text" id="video-url" placeholder="Paste TikTok video link here...">
-        <button onclick="processVideo()">Download Video</button>
+        <button onclick="processVideo()">Get Video</button>
         <div id="loading">⏳ Processing video, please wait...</div>
 
         <div id="result-box">
             <p id="video-title" style="font-size: 14px; color: #ddd;"></p>
-            <a id="dl-hd" class="btn-green" href="#" target="_blank">⬇️ Download No Watermark</a>
-            <a id="dl-mp3" class="btn-green" style="background-color: #e67e22;" href="#" target="_blank">🎵 Download Audio (MP3)</a>
+            <button id="dl-hd" class="btn-green">⬇️ Download No Watermark</button>
+            <button id="dl-mp3" class="btn-orange">🎵 Download Audio (MP3)</button>
         </div>
     </div>
 
@@ -87,10 +85,13 @@
         const tg = window.Telegram.WebApp;
         tg.expand();
 
+        let videoDownloadUrl = "";
+        let audioDownloadUrl = "";
+
         async function processVideo() {
             const url = document.getElementById('video-url').value.trim();
             if (!url) {
-                tg.showAlert("Please paste a valid video link first!");
+                tg.showAlert("Please paste a valid TikTok video link first!");
                 return;
             }
 
@@ -110,17 +111,34 @@
 
                 if (data.code === 0 && data.data) {
                     document.getElementById('video-title').innerText = data.data.title || "Video Ready!";
-                    document.getElementById('dl-hd').href = data.data.play;
-                    document.getElementById('dl-mp3').href = data.data.music;
+                    videoDownloadUrl = data.data.play;
+                    audioDownloadUrl = data.data.music;
                     document.getElementById('result-box').style.display = 'block';
                 } else {
-                    tg.showAlert("Could not fetch video. Please check the link and try again.");
+                    tg.showAlert("Could not fetch video. Make sure it is a valid TikTok link.");
                 }
             } catch (error) {
                 document.getElementById('loading').style.display = 'none';
                 tg.showAlert("Network error! Please try again.");
             }
         }
+
+        function startDownload(fileUrl, fileName) {
+            if (!fileUrl) return;
+            if (tg.downloadFile) {
+                tg.downloadFile({ url: fileUrl, file_name: fileName });
+            } else {
+                tg.openLink(fileUrl);
+            }
+        }
+
+        document.getElementById('dl-hd').onclick = function() {
+            startDownload(videoDownloadUrl, "QuickSave_Video.mp4");
+        };
+
+        document.getElementById('dl-mp3').onclick = function() {
+            startDownload(audioDownloadUrl, "QuickSave_Audio.mp3");
+        };
     </script>
 
 </body>
