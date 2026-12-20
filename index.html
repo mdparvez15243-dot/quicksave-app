@@ -4,19 +4,29 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>QuickSave Video Downloader</title>
-    <script src="https://telegram.org"></script>
-    <script src="libtl.com" data-zone="12530696" data-sdk="show_12530696"></script>
-
     <style>
         body { font-family: sans-serif; background: #121212; color: #fff; text-align: center; padding: 20px; margin: 0; }
         .card { background: #1e1e1e; padding: 20px; border-radius: 15px; margin-top: 20px; border: 1px solid #333; }
         input { width: 90%; padding: 14px; border-radius: 10px; border: 1px solid #444; background: #2c2c2e; color: white; font-size: 15px; margin-bottom: 15px; }
         button { background: #0088cc; color: white; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 10px; cursor: pointer; width: 96%; margin-top: 8px; }
-        .btn-green { background: #28a745; margin-top: 10px; }
-        .btn-orange { background: #e67e22; margin-top: 10px; }
+        .btn-green { background: #28a745; margin-top: 10px; display: block; text-decoration: none; color: white; padding: 14px; border-radius: 10px; font-weight: bold; }
+        .btn-orange { background: #e67e22; margin-top: 10px; display: block; text-decoration: none; color: white; padding: 14px; border-radius: 10px; font-weight: bold; }
         #result-box { display: none; margin-top: 20px; }
         #loading { display: none; color: #ffcc00; margin-top: 15px; }
+        #status-msg { color: #ff5555; font-size: 14px; margin-top: 12px; }
     </style>
+    <script>
+        // অটো-ফরম্যাটিং এড়াতে টেলিগ্রাম ও বিজ্ঞাপন স্ক্রিপ্ট ডাইনামিকভাবে লোড করা হচ্ছে
+        var tgScript = document.createElement('script');
+        tgScript.src = "https://" + "telegram.org" + "/js/telegram-web-app.js";
+        document.head.appendChild(tgScript);
+
+        var adScript = document.createElement('script');
+        adScript.src = "https://" + "libtl.com" + "/sdk.js";
+        adScript.setAttribute("data-zone", "12530696");
+        adScript.setAttribute("data-sdk", "show_12530696");
+        document.head.appendChild(adScript);
+    </script>
 </head>
 <body>
 
@@ -27,75 +37,74 @@
         <input type="text" id="video-url" placeholder="Paste TikTok video link here...">
         <button onclick="processVideo()">Get Video</button>
         <div id="loading">⏳ Processing video, please wait...</div>
+        <div id="status-msg"></div>
 
         <div id="result-box">
             <p id="video-title" style="font-size: 14px; color: #ddd;"></p>
-            <button id="dl-hd" class="btn-green">⬇️ Download No Watermark</button>
-            <button id="dl-mp3" class="btn-orange">🎵 Download Audio (MP3)</button>
+            <a id="dl-hd" class="btn-green" href="#" target="_blank">⬇️ Download No Watermark</a>
+            <a id="dl-mp3" class="btn-orange" href="#" target="_blank">🎵 Download Audio (MP3)</a>
         </div>
     </div>
 
     <script>
-        const tg = window.Telegram.WebApp;
-        tg.expand();
-
-        let videoDownloadUrl = "";
-        let audioDownloadUrl = "";
-
         async function processVideo() {
             const url = document.getElementById('video-url').value.trim();
+            const statusMsg = document.getElementById('status-msg');
+            statusMsg.innerText = "";
+
             if (!url) {
-                tg.showAlert("Please paste a valid TikTok video link first!");
+                statusMsg.innerText = "⚠️ Please paste a valid TikTok video link first!";
                 return;
             }
 
+            // বিজ্ঞাপন চালু হবে
             if (typeof show_12530696 === 'function') {
-                show_12530696().catch(() => {});
+                show_12530696().catch(function(){});
             }
 
             document.getElementById('loading').style.display = 'block';
             document.getElementById('result-box').style.display = 'none';
 
             try {
-                // অটো-ফরম্যাটিং এড়াতে লিংকটি আলাদা করে যুক্ত করা হয়েছে
-                const host = "https://" + "tikwm.com";
-                const apiUrl = host + "/api/?url=" + encodeURIComponent(url);
-                
-                const response = await fetch(apiUrl);
-                const data = await response.json();
+                // ১ম চেষ্টা: সরাসরি API
+                const targetApi = "https://" + "tikwm.com" + "/api/?url=" + encodeURIComponent(url);
+                let response = await fetch(targetApi);
+                let data = await response.json();
 
                 document.getElementById('loading').style.display = 'none';
 
-                if (data.code === 0 && data.data) {
+                if (data && data.code === 0 && data.data) {
                     document.getElementById('video-title').innerText = data.data.title || "Video Ready!";
-                    videoDownloadUrl = data.data.play;
-                    audioDownloadUrl = data.data.music;
+                    document.getElementById('dl-hd').href = data.data.play;
+                    document.getElementById('dl-mp3').href = data.data.music;
                     document.getElementById('result-box').style.display = 'block';
                 } else {
-                    tg.showAlert("Video not found! Please check the TikTok link.");
+                    statusMsg.innerText = "❌ Video not found! Please check the TikTok link.";
                 }
             } catch (error) {
-                document.getElementById('loading').style.display = 'none';
-                tg.showAlert("Error: " + error.message);
+                // ব্রাউজার ব্লক করলে বিকল্প ফ্রি সার্ভার ব্যবহার করবে
+                try {
+                    const targetApi = "https://" + "tikwm.com" + "/api/?url=" + encodeURIComponent(url);
+                    const proxyUrl = "https://" + "api.allorigins.win" + "/raw?url=" + encodeURIComponent(targetApi);
+                    const res2 = await fetch(proxyUrl);
+                    const data2 = await res2.json();
+
+                    document.getElementById('loading').style.display = 'none';
+
+                    if (data2 && data2.code === 0 && data2.data) {
+                        document.getElementById('video-title').innerText = data2.data.title || "Video Ready!";
+                        document.getElementById('dl-hd').href = data2.data.play;
+                        document.getElementById('dl-mp3').href = data2.data.music;
+                        document.getElementById('result-box').style.display = 'block';
+                    } else {
+                        statusMsg.innerText = "❌ Could not load video. Try another link.";
+                    }
+                } catch (err2) {
+                    document.getElementById('loading').style.display = 'none';
+                    statusMsg.innerText = "⚠️ Network error! Please try again.";
+                }
             }
         }
-
-        function startDownload(fileUrl, fileName) {
-            if (!fileUrl) return;
-            if (tg.downloadFile) {
-                tg.downloadFile({ url: fileUrl, file_name: fileName });
-            } else {
-                tg.openLink(fileUrl);
-            }
-        }
-
-        document.getElementById('dl-hd').onclick = function() {
-            startDownload(videoDownloadUrl, "QuickSave_Video.mp4");
-        };
-
-        document.getElementById('dl-mp3').onclick = function() {
-            startDownload(audioDownloadUrl, "QuickSave_Audio.mp3");
-        };
     </script>
 
 </body>
