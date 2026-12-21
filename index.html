@@ -3,10 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuickSave Video Downloader</title>
+    <title>All-in-One Video Downloader</title>
     <style>
         body { font-family: sans-serif; background: #121212; color: #fff; text-align: center; padding: 20px; margin: 0; }
-        .card { background: #1e1e1e; padding: 20px; border-radius: 15px; margin-top: 20px; border: 1px solid #333; }
+        .card { background: #1e1e1e; padding: 20px; border-radius: 15px; margin-top: 15px; border: 1px solid #333; }
+        .badges { display: flex; justify-content: center; gap: 8px; margin-bottom: 15px; flex-wrap: wrap; }
+        .badge { background: #2c2c2e; padding: 5px 10px; border-radius: 20px; font-size: 12px; color: #4db8ff; border: 1px solid #444; }
         input { width: 90%; padding: 14px; border-radius: 10px; border: 1px solid #444; background: #2c2c2e; color: white; font-size: 15px; margin-bottom: 15px; }
         button { background: #0088cc; color: white; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 10px; cursor: pointer; width: 96%; margin-top: 8px; }
         .btn-green { background: #28a745; margin-top: 10px; display: block; text-decoration: none; color: white; padding: 14px; border-radius: 10px; font-weight: bold; }
@@ -30,19 +32,25 @@
 </head>
 <body>
 
-    <h2>🎬 QuickSave Video</h2>
-    <p style="color: #aaa; font-size: 14px;">Download TikTok Videos Without Watermark</p>
+    <h2>🎬 QuickSave All-in-One</h2>
+    <p style="color: #aaa; font-size: 13px;">Download Videos Without Watermark (HD & MP3)</p>
+
+    <div class="badges">
+        <span class="badge">📘 Facebook</span>
+        <span class="badge">🎵 TikTok</span>
+        <span class="badge">📸 Instagram</span>
+    </div>
 
     <div class="card">
-        <input type="text" id="video-url" placeholder="Paste TikTok video link here...">
-        <button onclick="processVideo()">Get Video</button>
+        <input type="text" id="video-url" placeholder="Paste Facebook, TikTok or Insta link...">
+        <button onclick="processVideo()">Download Video</button>
         <div id="loading">⏳ Processing video, please wait...</div>
         <div id="status-msg"></div>
 
         <div id="result-box">
             <p id="video-title" style="font-size: 14px; color: #ddd;"></p>
-            <a id="dl-hd" class="btn-green" href="#" target="_blank">⬇️ Download No Watermark</a>
-            <a id="dl-mp3" class="btn-orange" href="#" target="_blank">🎵 Download Audio (MP3)</a>
+            <a id="dl-hd" class="btn-green" href="#" target="_blank">⬇️ Download HD Video</a>
+            <a id="dl-mp3" class="btn-orange" href="#" target="_blank">🎵 Download Audio / SD</a>
         </div>
 
         <button class="btn-share" onclick="shareBot()">📤 Share Bot with Friends</button>
@@ -51,9 +59,8 @@
     <script>
         function shareBot() {
             const botLink = "https://" + "t.me" + "/QuickSaveVideo26_bot";
-            const shareText = "Download TikTok videos WITHOUT watermark & MP3 audio for free in 3 seconds! 🔥🎬";
+            const shareText = "Download Facebook, TikTok & Instagram videos in HD for free in 3 seconds! 🔥🎬";
             const shareUrl = "https://" + "t.me" + "/share/url?url=" + encodeURIComponent(botLink) + "&text=" + encodeURIComponent(shareText);
-            
             if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
                 window.Telegram.WebApp.openTelegramLink(shareUrl);
             } else {
@@ -67,7 +74,7 @@
             statusMsg.innerText = "";
 
             if (!url) {
-                statusMsg.innerText = "⚠️ Please paste a valid TikTok video link first!";
+                statusMsg.innerText = "⚠️ Please paste a Facebook, TikTok, or Instagram link!";
                 return;
             }
 
@@ -78,42 +85,49 @@
             document.getElementById('loading').style.display = 'block';
             document.getElementById('result-box').style.display = 'none';
 
-            try {
-                const targetApi = "https://" + "tikwm.com" + "/api/?url=" + encodeURIComponent(url);
-                let response = await fetch(targetApi);
-                let data = await response.json();
-
-                document.getElementById('loading').style.display = 'none';
-
-                if (data && data.code === 0 && data.data) {
-                    document.getElementById('video-title').innerText = data.data.title || "Video Ready!";
-                    document.getElementById('dl-hd').href = data.data.play;
-                    document.getElementById('dl-mp3').href = data.data.music;
-                    document.getElementById('result-box').style.display = 'block';
-                } else {
-                    statusMsg.innerText = "❌ Video not found! Please check the TikTok link.";
-                }
-            } catch (error) {
+            // ১. টিকটক লিংক হলে
+            if (url.includes("tiktok.com")) {
                 try {
                     const targetApi = "https://" + "tikwm.com" + "/api/?url=" + encodeURIComponent(url);
                     const proxyUrl = "https://" + "api.allorigins.win" + "/raw?url=" + encodeURIComponent(targetApi);
-                    const res2 = await fetch(proxyUrl);
-                    const data2 = await res2.json();
-
+                    let res = await fetch(proxyUrl);
+                    let data = await res.json();
                     document.getElementById('loading').style.display = 'none';
 
-                    if (data2 && data2.code === 0 && data2.data) {
-                        document.getElementById('video-title').innerText = data2.data.title || "Video Ready!";
-                        document.getElementById('dl-hd').href = data2.data.play;
-                        document.getElementById('dl-mp3').href = data2.data.music;
+                    if (data && data.code === 0 && data.data) {
+                        document.getElementById('video-title').innerText = data.data.title || "TikTok Video Ready!";
+                        document.getElementById('dl-hd').href = data.data.play;
+                        document.getElementById('dl-mp3').href = data.data.music;
+                        document.getElementById('dl-mp3').style.display = 'block';
                         document.getElementById('result-box').style.display = 'block';
-                    } else {
-                        statusMsg.innerText = "❌ Could not load video. Try another link.";
+                        return;
                     }
-                } catch (err2) {
-                    document.getElementById('loading').style.display = 'none';
-                    statusMsg.innerText = "⚠️ Network error! Please try again.";
+                } catch (e) {}
+            }
+
+            // ২. ফেসবুক বা ইনস্টাগ্রাম লিংক হলে (Cobalt API)
+            try {
+                const cobaltHost = "https://" + "api.cobalt.tools" + "/";
+                const response = await fetch(cobaltHost, {
+                    method: "POST",
+                    headers: { "Accept": "application/json", "Content-Type": "application/json" },
+                    body: JSON.stringify({ url: url })
+                });
+                const result = await response.json();
+                document.getElementById('loading').style.display = 'none';
+
+                if (result && (result.url || (result.picker && result.picker.length > 0))) {
+                    const finalUrl = result.url || result.picker[0].url;
+                    document.getElementById('video-title').innerText = "Video Ready to Save!";
+                    document.getElementById('dl-hd').href = finalUrl;
+                    document.getElementById('dl-mp3').style.display = 'none';
+                    document.getElementById('result-box').style.display = 'block';
+                } else {
+                    statusMsg.innerText = "❌ Could not fetch video! Make sure the video is Public.";
                 }
+            } catch (err) {
+                document.getElementById('loading').style.display = 'none';
+                statusMsg.innerText = "⚠️ Server busy or private video. Try another link!";
             }
         }
     </script>
