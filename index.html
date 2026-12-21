@@ -6,477 +6,294 @@
     <title>QuickSave Super App</title>
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body {
-            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-            background: #07090e;
-            color: #ffffff;
-            text-align: center;
-            padding: 14px 14px 90px;
-            margin: 0;
-        }
+        body { font-family: sans-serif; background: #090b10; color: #fff; text-align: center; padding: 12px 12px 80px; margin: 0; }
+        .header { background: #131826; padding: 14px; border-radius: 18px; border: 1px solid #1f273d; margin-bottom: 14px; }
+        .header h2 { margin: 0; font-size: 19px; color: #38bdf8; }
+        .header p { margin: 3px 0 0; font-size: 11px; color: #94a3b8; }
 
-        /* Native App Top Header */
-        .app-header {
-            background: linear-gradient(145deg, #131826, #0c0f18);
-            padding: 16px;
-            border-radius: 22px;
-            border: 1px solid #1f273d;
-            margin-bottom: 16px;
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.5);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-        }
-        .header-left { text-align: left; }
-        .header-left h2 {
-            margin: 0;
-            font-size: 19px;
-            font-weight: 800;
-            background: linear-gradient(90deg, #38bdf8, #818cf8);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-        .header-left p { margin: 3px 0 0; font-size: 11px; color: #94a3b8; }
-        .pro-badge {
-            background: linear-gradient(135deg, #f59e0b, #ea580c);
-            color: #fff;
-            font-size: 10px;
-            font-weight: 800;
-            padding: 5px 10px;
-            border-radius: 20px;
-            letter-spacing: 0.5px;
-            box-shadow: 0 3px 10px rgba(245, 158, 11, 0.35);
-        }
+        .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
+        .tile { background: #141927; border: 1.5px solid #1e263b; padding: 12px 4px; border-radius: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
+        .tile.active { background: #19243b; border-color: #38bdf8; }
+        .icon-box { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        .c1 { background: #0284c7; } .c2 { background: #e11d48; } .c3 { background: #7c3aed; }
+        .c4 { background: #059669; } .c5 { background: #d97706; } .c6 { background: #db2777; }
+        .t-name { font-size: 11px; font-weight: 700; color: #e2e8f0; }
 
-        /* Native App Launcher Grid */
-        .app-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 11px;
-            margin-bottom: 18px;
-        }
-        .app-icon-card {
-            background: linear-gradient(180deg, #141927 0%, #0f131f 100%);
-            border: 1.5px solid #1e263b;
-            padding: 14px 6px;
-            border-radius: 20px;
-            cursor: pointer;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 7px;
-            transition: all 0.15s ease;
-            box-shadow: 0 6px 14px rgba(0, 0, 0, 0.35);
-        }
-        .app-icon-card:active {
-            transform: scale(0.91);
-        }
-        .app-icon-card.active {
-            background: linear-gradient(180deg, #19243b 0%, #111829 100%);
-            border-color: #38bdf8;
-            box-shadow: 0 6px 18px rgba(56, 189, 248, 0.28);
-        }
+        .card { background: #111623; padding: 16px; border-radius: 20px; border: 1px solid #1e263b; margin-bottom: 14px; }
+        input[type="text"], textarea, select { width: 100%; padding: 13px; border-radius: 14px; border: 1.5px solid #232c42; background: #090c14; color: #fff; font-size: 14px; margin-bottom: 10px; }
+        
+        .btn { border: none; padding: 14px; font-size: 15px; font-weight: 700; border-radius: 50px; cursor: pointer; width: 100%; margin-top: 8px; color: #fff; display: block; text-decoration: none; }
+        .btn:active { transform: scale(0.96); }
+        .b-blue { background: #0284c7; box-shadow: 0 4px 12px rgba(2,132,199,0.4); }
+        .b-green { background: #059669; box-shadow: 0 4px 12px rgba(5,150,105,0.4); }
+        .b-orange { background: #d97706; box-shadow: 0 4px 12px rgba(217,119,6,0.4); }
+        .b-share { background: linear-gradient(90deg, #7c3aed, #ec4899); margin-top: 0; }
 
-        /* Squircle App Icons (iOS/Android Style) */
-        .squircle {
-            width: 50px;
-            height: 50px;
-            border-radius: 16px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 24px;
-            box-shadow: inset 0 2px 4px rgba(255,255,255,0.3), 0 5px 12px rgba(0,0,0,0.4);
-        }
-        .ic-blue { background: linear-gradient(135deg, #0284c7, #38bdf8); }
-        .ic-red { background: linear-gradient(135deg, #e11d48, #fb7185); }
-        .ic-purple { background: linear-gradient(135deg, #7c3aed, #c084fc); }
-        .ic-green { background: linear-gradient(135deg, #059669, #34d399); }
-        .ic-orange { background: linear-gradient(135deg, #d97706, #fbbf24); }
-        .ic-pink { background: linear-gradient(135deg, #db2777, #f472b6); }
-
-        .app-title { font-size: 11.5px; font-weight: 700; color: #e2e8f0; }
-        .app-sub { font-size: 9.5px; color: #64748b; margin-top: -4px; }
-        .app-icon-card.active .app-sub { color: #38bdf8; }
-
-        /* Main Workspace Card */
-        .workspace {
-            background: #111623;
-            padding: 18px;
-            border-radius: 24px;
-            border: 1px solid #1e263b;
-            margin-bottom: 14px;
-            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4);
-        }
-        .badges { display: flex; justify-content: center; gap: 6px; margin-bottom: 14px; flex-wrap: wrap; }
-        .badge {
-            background: #1a2234;
-            padding: 5px 12px;
-            border-radius: 20px;
-            font-size: 11px;
-            font-weight: 600;
-            color: #7dd3fc;
-            border: 1px solid #28344f;
-        }
-
-        input[type="text"], textarea, select {
-            width: 100%;
-            padding: 14px 16px;
-            border-radius: 16px;
-            border: 1.5px solid #232c42;
-            background: #090c14;
-            color: white;
-            font-size: 14px;
-            margin-bottom: 12px;
-            outline: none;
-        }
-        input[type="text"]:focus, textarea:focus { border-color: #38bdf8; }
-
-        /* 3D Tactile App Action Buttons */
-        .app-btn {
-            border: none;
-            padding: 15px 20px;
-            font-size: 15px;
-            font-weight: 800;
-            border-radius: 18px;
-            cursor: pointer;
-            width: 100%;
-            margin-top: 8px;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            gap: 8px;
-            color: #fff;
-            text-decoration: none;
-            transition: transform 0.1s ease, box-shadow 0.1s ease;
-        }
-        .app-btn:active {
-            transform: translateY(3px);
-        }
-
-        .btn-blue-3d {
-            background: linear-gradient(180deg, #0ea5e9 0%, #0284c7 100%);
-            box-shadow: 0 4px 0 #0369a1, 0 8px 16px rgba(2, 132, 199, 0.4);
-        }
-        .btn-blue-3d:active { box-shadow: 0 1px 0 #0369a1; }
-
-        .btn-green-3d {
-            background: linear-gradient(180deg, #10b981 0%, #059669 100%);
-            box-shadow: 0 4px 0 #047857, 0 8px 16px rgba(5, 150, 105, 0.4);
-        }
-        .btn-green-3d:active { box-shadow: 0 1px 0 #047857; }
-
-        .btn-orange-3d {
-            background: linear-gradient(180deg, #f59e0b 0%, #d97706 100%);
-            box-shadow: 0 4px 0 #b45309, 0 8px 16px rgba(217, 119, 6, 0.4);
-        }
-        .btn-orange-3d:active { box-shadow: 0 1px 0 #b45309; }
-
-        .btn-share-3d {
-            background: linear-gradient(180deg, #8b5cf6 0%, #6d28d9 100%);
-            box-shadow: 0 4px 0 #4c1d95, 0 6px 15px rgba(109, 40, 217, 0.45);
-            border-radius: 50px;
-            padding: 13px;
-            font-size: 14px;
-            margin-top: 0;
-        }
-
-        .upload-zone {
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            background: #090c14;
-            border: 2px dashed #2a3550;
-            padding: 22px;
-            border-radius: 20px;
-            cursor: pointer;
-            color: #38bdf8;
-            font-weight: 700;
-            margin-bottom: 12px;
-            font-size: 13px;
-            gap: 6px;
-        }
-        .upload-zone:active { transform: scale(0.97); }
-
-        canvas, img.preview-img {
-            max-width: 100%;
-            border-radius: 16px;
-            margin-top: 10px;
-            border: 1.5px solid #232c42;
-            display: none;
-            margin-left: auto;
-            margin-right: auto;
-        }
-
-        .filter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 10px; }
-        .filter-chip {
-            background: #1a2234;
-            color: #cbd5e1;
-            border: 1px solid #28344f;
-            padding: 10px 4px;
-            border-radius: 14px;
-            font-size: 11px;
-            font-weight: 700;
-            cursor: pointer;
-        }
-        .filter-chip.selected {
-            background: linear-gradient(135deg, #10b981, #059669);
-            color: #fff;
-            border-color: #34d399;
-        }
-
-        .font-box {
-            background: #090c14;
-            border: 1px solid #232c42;
-            padding: 12px;
-            border-radius: 16px;
-            margin-top: 8px;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-        }
-        .copy-pill {
-            background: #10b981;
-            color: #fff;
-            border: none;
-            padding: 8px 16px;
-            border-radius: 20px;
-            font-size: 11px;
-            cursor: pointer;
-            font-weight: 800;
-        }
-
-        .tool-divider { border-top: 1px solid #1e263b; margin: 18px 0; padding-top: 16px; }
-        .status-text { font-size: 13px; margin-top: 10px; font-weight: 600; }
-        .save-hint {
-            font-size: 12px;
-            color: #38bdf8;
-            margin-top: 12px;
-            display: none;
-            background: #090c14;
-            padding: 12px;
-            border-radius: 14px;
-            border: 1px solid #1e263b;
-        }
-
-        /* Floating Bottom App Dock */
-        .bottom-nav {
-            position: fixed;
-            bottom: 0;
-            left: 0;
-            right: 0;
-            background: rgba(13, 17, 28, 0.96);
-            backdrop-filter: blur(12px);
-            border-top: 1px solid #1e263b;
-            padding: 10px 14px;
-            z-index: 100;
-            display: flex;
-            gap: 10px;
-        }
-        .dock-home {
-            background: #1a2234;
-            border: 1px solid #28344f;
-            color: #fff;
-            border-radius: 50px;
-            padding: 0 18px;
-            font-size: 18px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
+        .upload-box { display: block; background: #090c14; border: 2px dashed #2a3550; padding: 18px; border-radius: 16px; cursor: pointer; color: #38bdf8; font-weight: 700; margin-bottom: 10px; font-size: 13px; }
+        canvas, img.res-img { max-width: 100%; border-radius: 12px; margin-top: 10px; border: 1px solid #232c42; display: none; margin-left: auto; margin-right: auto; }
+        .f-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+        .f-btn { background: #1a2234; color: #cbd5e1; border: 1px solid #28344f; padding: 9px 4px; border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .f-btn.selected { background: #059669; color: #fff; }
+        .font-row { background: #090c14; border: 1px solid #232c42; padding: 10px; border-radius: 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .copy-btn { background: #10b981; color: #fff; border: none; padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; }
+        .hint { font-size: 12px; color: #38bdf8; margin-top: 10px; display: none; background: #090c14; padding: 10px; border-radius: 12px; }
+        .dock { position: fixed; bottom: 0; left: 0; right: 0; background: #0d111c; border-top: 1px solid #1e263b; padding: 10px 14px; z-index: 99; }
     </style>
     <script>
-        var tgScript = document.createElement('script');
-        tgScript.src = "https://" + "telegram.org" + "/js/telegram-web-app.js";
-        document.head.appendChild(tgScript);
-
-        var adScript = document.createElement('script');
-        adScript.src = "https://" + "libtl.com" + "/sdk.js";
-        adScript.setAttribute("data-zone", "12530696");
-        adScript.setAttribute("data-sdk", "show_12530696");
-        document.head.appendChild(adScript);
-
-        var pdfScript = document.createElement('script');
-        pdfScript.src = "https://" + "cloudflare.com" + "/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
-        document.head.appendChild(pdfScript);
+        var s1 = document.createElement('script'); s1.src = "https://" + "telegram.org" + "/js/telegram-web-app.js"; document.head.appendChild(s1);
+        var s2 = document.createElement('script'); s2.src = "https://" + "libtl.com" + "/sdk.js"; s2.setAttribute("data-zone", "12530696"); s2.setAttribute("data-sdk", "show_12530696"); document.head.appendChild(s2);
     </script>
 </head>
 <body>
 
-    <div class="app-header">
-        <div class="header-left">
-            <h2>⚡ QuickSave App</h2>
-            <p>6-in-1 Smart Mobile Toolkit</p>
-        </div>
-        <span class="pro-badge">FREE PRO</span>
+    <div class="header">
+        <h2>⚡ QuickSave Super App</h2>
+        <p>6-in-1 Smart Mobile Toolkit • 100% Free</p>
     </div>
 
-    <!-- অ্যাপ আইকন লঞ্চার গ্রিড -->
     <div class="app-grid">
-        <div id="nav-saver" class="app-icon-card active" onclick="openSection('saver')">
-            <div class="squircle ic-blue">🎬</div>
-            <span class="app-title">Video Saver</span>
-            <span class="app-sub">FB • TikTok</span>
+        <div id="nav-saver" class="tile active" onclick="showTab('saver')">
+            <div class="icon-box c1">🎬</div><span class="t-name">Video Saver</span>
         </div>
-        <div id="nav-pdf" class="app-icon-card" onclick="openSection('pdf')">
-            <div class="squircle ic-red">📄</div>
-            <span class="app-title">Photo to PDF</span>
-            <span class="app-sub">Doc Maker</span>
+        <div id="nav-job" class="tile" onclick="showTab('job')">
+            <div class="icon-box c4">🪪</div><span class="t-name">Job Photo</span>
         </div>
-        <div id="nav-voice" class="app-icon-card" onclick="openSection('voice')">
-            <div class="squircle ic-purple">🎙️</div>
-            <span class="app-title">Voice Type</span>
-            <span class="app-sub">বাংলা • Eng</span>
+        <div id="nav-pic" class="tile" onclick="showTab('pic')">
+            <div class="icon-box c5">🎨</div><span class="t-name">Pic Studio</span>
         </div>
-        <div id="nav-job" class="app-icon-card" onclick="openSection('job')">
-            <div class="squircle ic-green">🪪</div>
-            <span class="app-title">Job Photo</span>
-            <span class="app-sub">300×300 px</span>
+        <div id="nav-pdf" class="tile" onclick="showTab('pdf')">
+            <div class="icon-box c2">📄</div><span class="t-name">Photo PDF</span>
         </div>
-        <div id="nav-pic" class="app-icon-card" onclick="openSection('pic')">
-            <div class="squircle ic-orange">🎨</div>
-            <span class="app-title">Pic Studio</span>
-            <span class="app-sub">HD Filters</span>
+        <div id="nav-voice" class="tile" onclick="showTab('voice')">
+            <div class="icon-box c3">🎙️</div><span class="t-name">Voice Type</span>
         </div>
-        <div id="nav-tools" class="app-icon-card" onclick="openSection('tools')">
-            <div class="squircle ic-pink">✨</div>
-            <span class="app-title">Bio & QR</span>
-            <span class="app-sub">Smart Tools</span>
+        <div id="nav-tools" class="tile" onclick="showTab('tools')">
+            <div class="icon-box c6">✨</div><span class="t-name">Bio & QR</span>
         </div>
     </div>
 
-    <!-- ১. ভিডিও ডাউনলোডার -->
-    <div id="sec-saver" class="workspace">
-        <div class="badges">
-            <span class="badge">📘 Facebook</span>
-            <span class="badge">🎵 TikTok</span>
-            <span class="badge">📸 Instagram</span>
-        </div>
-        <input type="text" id="video-url" placeholder="Paste Facebook, TikTok or Insta link...">
-        <button class="app-btn btn-blue-3d" onclick="processVideo()">🚀 Download Video</button>
-        <div id="loading" class="status-text" style="display:none; color:#fbbf24;">⏳ Processing video, please wait...</div>
-        <div id="status-msg" class="status-text" style="color:#f87171;"></div>
-
-        <div id="result-box" style="display:none; margin-top:16px;">
-            <p id="video-title" style="font-size: 13px; color: #e2e8f0;"></p>
-            <button id="dl-hd" class="app-btn btn-green-3d">⬇️ Save HD Video</button>
-            <button id="dl-mp3" class="app-btn btn-orange-3d">🎵 Save Audio (MP3)</button>
+    <!-- 1. Video Saver -->
+    <div id="sec-saver" class="card">
+        <input type="text" id="v-url" placeholder="Paste TikTok, Facebook or Insta link...">
+        <button class="btn b-blue" onclick="getVideo()">🚀 Get Video Now</button>
+        <p id="v-load" style="display:none; color:#fbbf24; font-size:13px;">⏳ Processing...</p>
+        <p id="v-err" style="color:#f87171; font-size:13px;"></p>
+        <div id="v-res" style="display:none;">
+            <p id="v-title" style="font-size:13px;"></p>
+            <button id="btn-hd" class="btn b-green">⬇️ Download HD Video</button>
+            <button id="btn-mp3" class="btn b-orange">🎵 Download Audio (MP3)</button>
         </div>
     </div>
 
-    <!-- ২. ইমেজ টু পিডিএফ -->
-    <div id="sec-pdf" class="workspace" style="display: none;">
-        <h4 style="margin: 0 0 6px; color: #38bdf8;">📄 Photo to PDF Converter</h4>
-        <p style="font-size: 12px; color: #94a3b8; margin-top: 0;">Select 1 or multiple photos to create a PDF file</p>
-        <label class="upload-zone" for="pdf-input">
-            <span style="font-size: 30px;">📁</span>
-            <span>Tap to Choose Photos</span>
-            <input type="file" id="pdf-input" accept="image/*" multiple style="display: none;" onchange="previewPdfFiles()">
-        </label>
-        <p id="pdf-count" class="status-text" style="color: #34d399;"></p>
-        <button id="pdf-btn" class="app-btn btn-green-3d" style="display:none;" onclick="createPDF()">⬇️ Create & Save PDF</button>
-        <div id="pdf-status" class="save-hint"></div>
-    </div>
-
-    <!-- ৩. ভয়েস টু টেক্সট -->
-    <div id="sec-voice" class="workspace" style="display: none;">
-        <h4 style="margin: 0 0 6px; color: #c084fc;">🎙️ Voice to Text (Bangla & English)</h4>
-        <p style="font-size: 12px; color: #94a3b8; margin-top: 0;">Speak into mic and it will type automatically</p>
-        <select id="voice-lang">
-            <option value="bn-BD">🇧🇩 বাংলা (Bangla)</option>
-            <option value="en-US">🇺🇸 English</option>
-        </select>
-        <textarea id="voice-output" rows="4" placeholder="Your spoken words will appear here..."></textarea>
-        <button id="mic-btn" class="app-btn btn-blue-3d" onclick="startVoice()">🎙️ Tap & Start Speaking</button>
-        <button class="app-btn btn-green-3d" onclick="copyVoiceText()">📋 Copy Text</button>
-    </div>
-
-    <!-- ৪. চাকরির আবেদন ও পাসপোর্ট সাইজ ফটো মেকার -->
-    <div id="sec-job" class="workspace" style="display: none;">
-        <h4 style="margin: 0 0 6px; color: #34d399;">🪪 Job & Passport Photo Maker</h4>
-        <label class="upload-zone" for="job-input">
-            <span style="font-size: 30px;">🪪</span>
-            <span>Select Photo or Signature</span>
-            <input type="file" id="job-input" accept="image/*" style="display: none;" onchange="loadJobImg(event)">
-        </label>
-        <canvas id="job-canvas"></canvas>
-        <div id="job-controls" style="display: none;">
-            <button class="app-btn btn-green-3d" onclick="saveJobSize(300, 300)">⬇️ Photo (300×300 px)</button>
-            <button class="app-btn btn-orange-3d" onclick="saveJobSize(300, 80)">✍️ Signature (300×80 px)</button>
-            <button class="app-btn btn-blue-3d" onclick="saveJobSize(413, 531)">🛂 Passport Size</button>
+    <!-- 2. Job Photo -->
+    <div id="sec-job" class="card" style="display:none;">
+        <label class="upload-box" for="j-in">🪪 Tap to Select Photo or Signature<input type="file" id="j-in" accept="image/*" style="display:none;" onchange="loadJob(event)"></label>
+        <canvas id="j-can"></canvas>
+        <div id="j-ctrl" style="display:none;">
+            <button class="btn b-green" onclick="makeJob(300,300)">⬇️ Photo (300×300 px)</button>
+            <button class="btn b-orange" onclick="makeJob(300,80)">✍️ Signature (300×80 px)</button>
+            <button class="btn b-blue" onclick="makeJob(413,531)">🛂 Passport Size</button>
         </div>
-        <img id="job-result-img" class="preview-img" alt="Ready Image">
-        <div id="job-hint" class="save-hint">✅ ছবিটি তৈরি হয়েছে! গ্যালারিতে সেভ করতে উপরের ছবিটির ওপর চেপে ধরে (Long Press) "Save Image" চাপুন।</div>
+        <img id="j-img" class="res-img">
+        <div id="j-hint" class="hint">✅ ছবি তৈরি হয়েছে! সেভ করতে ছবির ওপর চেপে ধরে "Save Image" চাপুন।</div>
     </div>
 
-    <!-- ৫. পিক স্টুডিও -->
-    <div id="sec-pic" class="workspace" style="display: none;">
-        <label class="upload-zone" for="pic-input">
-            <span style="font-size: 30px;">🖼️</span>
-            <span>Select Photo from Gallery</span>
-            <input type="file" id="pic-input" accept="image/*" style="display: none;" onchange="loadImage(event)">
-        </label>
-        <canvas id="pic-canvas"></canvas>
-
-        <div id="editor-controls" style="display: none;">
-            <input type="text" id="pic-text" placeholder="Add watermark or text on photo..." oninput="drawCanvas()" style="margin-top:10px;">
-            <div class="filter-grid">
-                <button class="filter-chip selected" onclick="applyFilter('none', this)">✨ Original</button>
-                <button class="filter-chip" onclick="applyFilter('brightness(120%) contrast(115%) saturate(130%)', this)">☀️ HD Vivid</button>
-                <button class="filter-chip" onclick="applyFilter('grayscale(100%) contrast(120%)', this)">🖤 B&W Pro</button>
-                <button class="filter-chip" onclick="applyFilter('sepia(70%) brightness(105%)', this)">🌅 Vintage</button>
-                <button class="filter-chip" onclick="applyFilter('contrast(135%) saturate(150%)', this)">🔥 Dramatic</button>
-                <button class="filter-chip" onclick="applyFilter('brightness(115%) blur(1px)', this)">🌸 Soft Glow</button>
+    <!-- 3. Pic Studio -->
+    <div id="sec-pic" class="card" style="display:none;">
+        <label class="upload-box" for="p-in">🖼️ Tap to Select Photo<input type="file" id="p-in" accept="image/*" style="display:none;" onchange="loadPic(event)"></label>
+        <canvas id="p-can"></canvas>
+        <div id="p-ctrl" style="display:none;">
+            <input type="text" id="p-txt" placeholder="Write text on photo..." oninput="drawPic()">
+            <div class="f-grid">
+                <button class="f-btn selected" onclick="setF('none',this)">✨ Original</button>
+                <button class="f-btn" onclick="setF('brightness(120%) contrast(115%) saturate(130%)',this)">☀️ Vivid</button>
+                <button class="f-btn" onclick="setF('grayscale(100%)',this)">🖤 B&W</button>
+                <button class="f-btn" onclick="setF('sepia(70%)',this)">🌅 Vintage</button>
+                <button class="f-btn" onclick="setF('contrast(140%)',this)">🔥 Boost</button>
+                <button class="f-btn" onclick="setF('blur(1px) brightness(110%)',this)">🌸 Glow</button>
             </div>
-            <button class="app-btn btn-green-3d" style="margin-top: 14px;" onclick="saveEditedPic(0.92)">⬇️ Prepare HD Photo</button>
-            <button class="app-btn btn-orange-3d" onclick="saveEditedPic(0.45)">📉 Prepare Low KB Photo</button>
+            <button class="btn b-green" onclick="savePic(0.92)">⬇️ Prepare HD Photo</button>
+            <button class="btn b-orange" onclick="savePic(0.45)">📉 Prepare Low KB Photo</button>
         </div>
-        <img id="pic-result-img" class="preview-img" alt="Edited Photo">
-        <div id="pic-hint" class="save-hint">✅ এডিট সম্পন্ন! সেভ করতে উপরের ছবিটির ওপর চেপে ধরে (Long Press) "Save Image" চাপুন।</div>
+        <img id="p-img" class="res-img">
+        <div id="p-hint" class="hint">✅ এডিট শেষ! সেভ করতে ছবির ওপর চেপে ধরে "Save Image" চাপুন।</div>
     </div>
 
-    <!-- ৬. স্টাইলিশ ফন্ট ও QR টুলস -->
-    <div id="sec-tools" class="workspace" style="display: none;">
-        <h4 style="margin: 0 0 6px; color: #f472b6;">✨ Stylish Name & Bio Generator</h4>
-        <input type="text" id="style-input" placeholder="Type your name (e.g. Hazrat Ali)..." oninput="makeStylish()">
-        <div id="style-results"></div>
-
-        <div class="tool-divider">
-            <h4 style="margin: 0 0 6px; color: #38bdf8;">📱 Instant QR Code Maker</h4>
-            <input type="text" id="qr-input" placeholder="Enter any link, number or text...">
-            <button class="app-btn btn-blue-3d" onclick="generateQR()">⚡ Generate QR Code</button>
-            <img id="qr-image" class="preview-img" alt="QR Code">
-            <div id="qr-hint" class="save-hint">✅ QR কোড তৈরি হয়েছে! সেভ করতে ছবিটির ওপর চেপে ধরে "Save Image" চাপুন।</div>
-        </div>
+    <!-- 4. Photo to PDF -->
+    <div id="sec-pdf" class="card" style="display:none;">
+        <label class="upload-box" for="pdf-in">📄 Select Photos to Convert PDF<input type="file" id="pdf-in" accept="image/*" multiple style="display:none;" onchange="prepPdf()"></label>
+        <p id="pdf-msg" style="color:#34d399; font-size:13px;"></p>
+        <button id="pdf-go" class="btn b-green" style="display:none;" onclick="makePdf()">⬇️ Create & Download PDF</button>
     </div>
 
-    <!-- নিচের স্থায়ী মোবাইল অ্যাপ নেভিগেশন ডক -->
-    <div class="bottom-nav">
-        <button class="dock-home" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Top Menu">🏠</button>
-        <button class="app-btn btn-share-3d" onclick="shareBot()">📤 Share App with Friends</button>
+    <!-- 5. Voice Typing -->
+    <div id="sec-voice" class="card" style="display:none;">
+        <select id="v-lang"><option value="bn-BD">🇧🇩 বাংলা (Bangla)</option><option value="en-US">🇺🇸 English</option></select>
+        <textarea id="v-box" rows="3" placeholder="Spoken text will appear here..."></textarea>
+        <button id="mic-b" class="btn b-blue" onclick="runVoice()">🎙️ Tap & Speak</button>
+        <button class="btn b-green" onclick="copyText('v-box')">📋 Copy Text</button>
+    </div>
+
+    <!-- 6. Bio & QR -->
+    <div id="sec-tools" class="card" style="display:none;">
+        <input type="text" id="st-in" placeholder="Type name for Stylish Bio..." oninput="doStyle()">
+        <div id="st-out"></div>
+        <hr style="border-color:#1e263b; margin:16px 0;">
+        <input type="text" id="qr-in" placeholder="Enter link or text for QR...">
+        <button class="btn b-blue" onclick="doQR()">⚡ Generate QR Code</button>
+        <img id="qr-img" class="res-img">
+        <div id="qr-hint" class="hint">✅ QR তৈরি! সেভ করতে ছবির ওপর চেপে ধরে "Save Image" চাপুন।</div>
+    </div>
+
+    <div class="dock">
+        <button class="btn b-share" onclick="shareApp()">📤 Share App with Friends</button>
     </div>
 
     <script>
-        function triggerAd() {
-            if (typeof show_12530696 === 'function') {
-                show_12530696().catch(function(){});
-            }
-        }
+        function ad() { if (typeof show_12530696 === 'function') show_12530696().catch(function(){}); }
+        function openLink(u) { (window.Telegram && Telegram.WebApp && Telegram.WebApp.openLink) ? Telegram.WebApp.openLink(u) : window.open(u, '_blank'); }
 
-        function openExternal(url) {
-            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openLink) {
-                window.Telegram.WebApp.openLink(url);
-            } else {
-                window.open(url, "_blank");
-            }
-        }
-
-        function openSection(sec) {
-            ['saver', 'pdf', 'voice', 'job', 'pic', 'tools'].forEach(name => {
-                document.getElementById('nav-' + name).classList.remove('active');
-                document.getElementById('sec-' + name).style.display = 'none';
+        function showTab(t) {
+            ['saver','job','pic','pdf','voice','tools'].forEach(x => {
+                document.getElementById('nav-'+x).classList.remove('active');
+                document.getElementById('sec-'+x).style.display = 'none';
             });
-            document.getElementById('nav-' + sec).classList.add('active');
-            document.getElementById('sec-' + s
+            document.getElementById('nav-'+t).classList.add('active');
+            document.getElementById('sec-'+t).style.display = 'block';
+        }
+
+        var vidUrl = "", audUrl = "";
+        async function getVideo() {
+            var u = document.getElementById('v-url').value.trim();
+            var err = document.getElementById('v-err'); err.innerText = "";
+            if (!u) { err.innerText = "⚠️ Paste a video link first!"; return; }
+            ad();
+            document.getElementById('v-load').style.display = 'block';
+            document.getElementById('v-res').style.display = 'none';
+
+            if (u.includes("tiktok.com")) {
+                try {
+                    var api = "https://" + "tikwm.com" + "/api/?url=" + encodeURIComponent(u);
+                    var r = await fetch(api); var d = await r.json();
+                    document.getElementById('v-load').style.display = 'none';
+                    if (d && d.code === 0) {
+                        document.getElementById('v-title').innerText = d.data.title || "Video Ready!";
+                        vidUrl = d.data.play; audUrl = d.data.music;
+                        document.getElementById('btn-mp3').style.display = 'block';
+                        document.getElementById('v-res').style.display = 'block';
+                        return;
+                    }
+                } catch(e) {}
+            }
+            try {
+                var cApi = "https://" + "api.cobalt.tools" + "/";
+                var r2 = await fetch(cApi, { method:"POST", headers:{"Accept":"application/json","Content-Type":"application/json"}, body:JSON.stringify({url:u}) });
+                var d2 = await r2.json();
+                document.getElementById('v-load').style.display = 'none';
+                if (d2 && (d2.url || (d2.picker && d2.picker[0]))) {
+                    vidUrl = d2.url || d2.picker[0].url;
+                    document.getElementById('v-title').innerText = "Video Ready!";
+                    document.getElementById('btn-mp3').style.display = 'none';
+                    document.getElementById('v-res').style.display = 'block';
+                } else { err.innerText = "❌ Video not found or private!"; }
+            } catch(e) { document.getElementById('v-load').style.display = 'none'; err.innerText = "⚠️ Try again!"; }
+        }
+        document.getElementById('btn-hd').onclick = function() { if(vidUrl) openLink(vidUrl); };
+        document.getElementById('btn-mp3').onclick = function() { if(audUrl) openLink(audUrl); };
+
+        var jImg = new Image();
+        function loadJob(e) {
+            var f = e.target.files[0]; if(!f) return;
+            var r = new FileReader();
+            r.onload = function(ev) {
+                jImg.onload = function() {
+                    var c = document.getElementById('j-can'); c.style.display='block'; c.width=200; c.height=200;
+                    c.getContext('2d').drawImage(jImg,0,0,200,200);
+                    document.getElementById('j-ctrl').style.display='block';
+                };
+                jImg.src = ev.target.result;
+            }; r.readAsDataURL(f);
+        }
+        function makeJob(w,h) {
+            ad();
+            var c = document.createElement('canvas'); c.width=w; c.height=h;
+            var ctx = c.getContext('2d'); ctx.fillStyle="#fff"; ctx.fillRect(0,0,w,h); ctx.drawImage(jImg,0,0,w,h);
+            var im = document.getElementById('j-img'); im.src = c.toDataURL('image/jpeg',0.85); im.style.display='block';
+            document.getElementById('j-hint').style.display='block';
+        }
+
+        var pImg = new Image(), curF = 'none';
+        function loadPic(e) {
+            var f = e.target.files[0]; if(!f) return;
+            var r = new FileReader();
+            r.onload = function(ev) {
+                pImg.onload = function() { document.getElementById('p-can').style.display='block'; document.getElementById('p-ctrl').style.display='block'; drawPic(); };
+                pImg.src = ev.target.result;
+            }; r.readAsDataURL(f);
+        }
+        function setF(f, b) { curF=f; document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); drawPic(); }
+        function drawPic() {
+            var c = document.getElementById('p-can'), ctx = c.getContext('2d');
+            c.width = pImg.width; c.height = pImg.height; ctx.filter = curF; ctx.drawImage(pImg,0,0);
+            var t = document.getElementById('p-txt').value.trim();
+            if(t) { ctx.filter='none'; var sz=Math.max(24,Math.floor(c.width/15)); ctx.font="bold "+sz+"px sans-serif"; ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.fillText(t,c.width/2,c.height-sz); }
+        }
+        function savePic(q) { ad(); var im=document.getElementById('p-img'); im.src=document.getElementById('p-can').toDataURL('image/jpeg',q); im.style.display='block'; document.getElementById('p-hint').style.display='block'; }
+
+        function prepPdf() {
+            var n = document.getElementById('pdf-in').files.length;
+            if(n>0) { document.getElementById('pdf-msg').innerText = "✅ "+n+" photos selected"; document.getElementById('pdf-go').style.display='block'; }
+        }
+        function makePdf() {
+            ad();
+            var s = document.createElement('script');
+            s.src = "https://" + "cloudflare.com" + "/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+            s.onload = async function() {
+                var files = document.getElementById('pdf-in').files;
+                var doc = new window.jspdf.jsPDF();
+                for(var i=0; i<files.length; i++) {
+                    var d = await new Promise(res=>{ var r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(files[i]); });
+                    if(i>0) doc.addPage();
+                    doc.addImage(d,'JPEG',10,10,190,0);
+                }
+                doc.save('QuickSave.pdf');
+            };
+            document.head.appendChild(s);
+        }
+
+        function runVoice() {
+            var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if(!SR) { openLink(window.location.href); return; }
+            ad();
+            var rec = new SR(); rec.lang = document.getElementById('v-lang').value;
+            var b = document.getElementById('mic-b'); b.innerText = "🔴 Listening...";
+            rec.onresult = function(e) { document.getElementById('v-box').value += " " + e.results[0][0].transcript; };
+            rec.onerror = function() { openLink(window.location.href); };
+            rec.onend = function() { b.innerText = "🎙️ Tap & Speak"; };
+            rec.start();
+        }
+        function copyText(id) { var el=document.getElementById(id); el.select(); document.execCommand('copy'); alert("Copied!"); }
+
+        function doStyle() {
+            var t = document.getElementById('st-in').value.trim(), box = document.getElementById('st-out');
+            if(!t) { box.innerHTML=""; return; }
+            var arr = ["★彡["+t+"]彡★", "꧁༒☬"+t+"☬༒꧂", "⚡"+t.toUpperCase()+"⚡", "♛ "+t+" ♛"];
+            box.innerHTML = arr.map(s=>'<div class="font-row"><span>'+s+'</span><button class="copy-btn" onclick="cpStr(\''+s+'\')">Copy</button></div>').join('');
+        }
+        function cpStr(s) { ad(); var el=document.createElement('textarea'); el.value=s; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el); alert("Copied: "+s); }
+
+        function doQR() {
+            var v = document.getElementById('qr-in').value.trim(); if(!v) return;
+            ad();
+            var im = document.getElementById('qr-img');
+            im.src = "https://" + "qrserver.com" + "/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(v);
+            im.style.display='block'; document.getElementById('qr-hint').style.display='block';
+        }
+
+        function shareApp() {
+            var u = "https://" + "t.me" + "/share/url?url=" + encodeURIComponent("https://" + "t.me" + "/QuickSaveVideo26_bot") + "&text=" + encodeURIComponent("6-in-1 Free Super App!");
+            (window.Telegram && Telegram.WebApp && Telegram.WebApp.openTelegramLink) ? Telegram.WebApp.openTelegramLink(u) : window.open(u,'_blank');
+        }
+    </script>
+</body>
+</html>
