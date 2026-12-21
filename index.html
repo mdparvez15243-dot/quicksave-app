@@ -3,30 +3,41 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>QuickSave Media Studio</title>
+    <title>QuickSave Super Platform</title>
     <style>
-        body { font-family: sans-serif; background: #121212; color: #fff; text-align: center; padding: 15px; margin: 0; }
-        .tabs { display: flex; gap: 6px; margin-top: 10px; }
-        .tab-btn { flex: 1; padding: 11px 4px; border-radius: 10px; border: 1px solid #333; background: #1e1e1e; color: #aaa; font-weight: bold; font-size: 13px; cursor: pointer; }
-        .tab-btn.active { background: #0088cc; color: #fff; border-color: #0088cc; }
-        .card { background: #1e1e1e; padding: 18px; border-radius: 15px; margin-top: 15px; border: 1px solid #333; }
-        .badges { display: flex; justify-content: center; gap: 6px; margin-bottom: 15px; flex-wrap: wrap; }
-        .badge { background: #2c2c2e; padding: 5px 10px; border-radius: 20px; font-size: 12px; color: #4db8ff; border: 1px solid #444; }
-        input[type="text"] { width: 90%; padding: 14px; border-radius: 10px; border: 1px solid #444; background: #2c2c2e; color: white; font-size: 15px; margin-bottom: 12px; }
-        button.action-btn { background: #0088cc; color: white; border: none; padding: 14px; font-size: 16px; font-weight: bold; border-radius: 10px; cursor: pointer; width: 96%; margin-top: 8px; }
-        .btn-green { background: #28a745; margin-top: 10px; display: block; text-decoration: none; color: white; padding: 13px; border-radius: 10px; font-weight: bold; border: none; width: 100%; font-size: 15px; cursor: pointer; }
-        .btn-orange { background: #e67e22; margin-top: 10px; display: block; text-decoration: none; color: white; padding: 13px; border-radius: 10px; font-weight: bold; border: none; width: 100%; font-size: 15px; cursor: pointer; }
-        .btn-share { background: #6f42c1; margin-top: 18px; display: block; text-decoration: none; color: white; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 15px; border: 1px solid #8c68cd; width: 96%; cursor: pointer; }
-        #result-box { display: none; margin-top: 15px; }
-        #loading { display: none; color: #ffcc00; margin-top: 12px; }
-        #status-msg { color: #ff5555; font-size: 14px; margin-top: 10px; }
+        * { box-sizing: border-box; }
+        body { font-family: 'Segoe UI', sans-serif; background: #0d0f14; color: #fff; text-align: center; padding: 12px; margin: 0; }
+        .header { background: linear-gradient(135deg, #1a1f2e, #12151f); padding: 14px; border-radius: 14px; border: 1px solid #2a3142; margin-bottom: 12px; }
+        .header h2 { margin: 0; font-size: 20px; background: linear-gradient(90deg, #00d2ff, #3a7bd5); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .header p { margin: 4px 0 0; font-size: 11px; color: #8b949e; }
         
-        /* Editor Styles */
-        .upload-label { display: block; background: #2c2c2e; border: 2px dashed #555; padding: 18px; border-radius: 12px; cursor: pointer; color: #4db8ff; font-weight: bold; margin-bottom: 12px; font-size: 14px; }
-        canvas, video { max-width: 100%; border-radius: 10px; margin-top: 10px; border: 1px solid #444; display: none; }
-        .filter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 7px; margin-top: 10px; }
-        .filter-btn { background: #2c2c2e; color: #fff; border: 1px solid #444; padding: 9px 4px; border-radius: 8px; font-size: 12px; cursor: pointer; }
-        .filter-btn.selected { background: #28a745; border-color: #28a745; font-weight: bold; }
+        .nav-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-bottom: 12px; }
+        .nav-btn { background: #161b22; border: 1px solid #30363d; color: #8b949e; padding: 10px 4px; border-radius: 10px; font-size: 11px; font-weight: bold; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+        .nav-btn span.icon { font-size: 18px; }
+        .nav-btn.active { background: linear-gradient(135deg, #0066cc, #0088cc); color: #fff; border-color: #388bfd; }
+
+        .card { background: #161b22; padding: 16px; border-radius: 14px; border: 1px solid #30363d; margin-bottom: 12px; }
+        .badges { display: flex; justify-content: center; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; }
+        .badge { background: #21262d; padding: 4px 10px; border-radius: 20px; font-size: 11px; color: #58a6ff; border: 1px solid #30363d; }
+        
+        input[type="text"], textarea, select { width: 100%; padding: 12px; border-radius: 10px; border: 1px solid #30363d; background: #0d1117; color: white; font-size: 14px; margin-bottom: 10px; }
+        .btn-main { background: linear-gradient(90deg, #0077b6, #0096c7); color: white; border: none; padding: 13px; font-size: 15px; font-weight: bold; border-radius: 10px; cursor: pointer; width: 100%; margin-top: 4px; }
+        .btn-green { background: #238636; margin-top: 8px; display: block; text-decoration: none; color: white; padding: 12px; border-radius: 10px; font-weight: bold; border: none; width: 100%; font-size: 14px; cursor: pointer; }
+        .btn-orange { background: #d97706; margin-top: 8px; display: block; text-decoration: none; color: white; padding: 12px; border-radius: 10px; font-weight: bold; border: none; width: 100%; font-size: 14px; cursor: pointer; }
+        .btn-red { background: #da3633; margin-top: 8px; color: white; padding: 12px; border-radius: 10px; font-weight: bold; border: none; width: 100%; font-size: 14px; cursor: pointer; }
+        .btn-share { background: linear-gradient(90deg, #6f42c1, #8957e5); color: white; padding: 13px; border-radius: 10px; font-weight: bold; font-size: 14px; border: none; width: 100%; cursor: pointer; }
+        
+        .upload-label { display: block; background: #0d1117; border: 2px dashed #30363d; padding: 16px; border-radius: 12px; cursor: pointer; color: #58a6ff; font-weight: bold; margin-bottom: 10px; font-size: 13px; }
+        canvas, img.qr-img { max-width: 100%; border-radius: 10px; margin-top: 8px; border: 1px solid #30363d; display: none; margin-left: auto; margin-right: auto; }
+        
+        .filter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
+        .filter-btn { background: #21262d; color: #c9d1d9; border: 1px solid #30363d; padding: 8px 4px; border-radius: 8px; font-size: 11px; cursor: pointer; }
+        .filter-btn.selected { background: #238636; color: #fff; border-color: #2ea043; font-weight: bold; }
+        
+        .font-box { background: #0d1117; border: 1px solid #30363d; padding: 10px; border-radius: 8px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
+        .copy-mini { background: #238636; color: #fff; border: none; padding: 6px 10px; border-radius: 6px; font-size: 11px; cursor: pointer; font-weight: bold; }
+        .tool-divider { border-top: 1px solid #30363d; margin: 16px 0; padding-top: 14px; }
+        .status-text { font-size: 13px; margin-top: 8px; }
     </style>
     <script>
         var tgScript = document.createElement('script');
@@ -38,74 +49,110 @@
         adScript.setAttribute("data-zone", "12530696");
         adScript.setAttribute("data-sdk", "show_12530696");
         document.head.appendChild(adScript);
+
+        var pdfScript = document.createElement('script');
+        pdfScript.src = "https://" + "cloudflare.com" + "/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
+        document.head.appendChild(pdfScript);
     </script>
 </head>
 <body>
 
-    <h2 style="margin-bottom: 4px;">⚡ QuickSave Studio</h2>
-    <p style="color: #aaa; font-size: 12px; margin-top: 0;">Video Downloader • Video Editor • Pic Editor</p>
-
-    <div class="tabs">
-        <button id="tab-video" class="tab-btn active" onclick="switchTab('video')">🎬 Saver</button>
-        <button id="tab-vedit" class="tab-btn" onclick="switchTab('vedit')">✂️ Video Edit</button>
-        <button id="tab-pic" class="tab-btn" onclick="switchTab('pic')">🎨 Pic Edit</button>
+    <div class="header">
+        <h2>⚡ QuickSave Super Platform</h2>
+        <p>Video Saver • Image to PDF • Voice Typing • Job Photo • Pic Studio</p>
     </div>
 
-    <!-- সেকশন ১: ভিডিও ডাউনলোডার -->
-    <div id="section-video" class="card">
+    <div class="nav-grid">
+        <button id="nav-saver" class="nav-btn active" onclick="openSection('saver')">
+            <span class="icon">🎬</span><span>Video Saver</span>
+        </button>
+        <button id="nav-pdf" class="nav-btn" onclick="openSection('pdf')">
+            <span class="icon">📄</span><span>Image to PDF</span>
+        </button>
+        <button id="nav-voice" class="nav-btn" onclick="openSection('voice')">
+            <span class="icon">🎙️</span><span>Voice Typing</span>
+        </button>
+        <button id="nav-job" class="nav-btn" onclick="openSection('job')">
+            <span class="icon">🪪</span><span>Job Photo</span>
+        </button>
+        <button id="nav-pic" class="nav-btn" onclick="openSection('pic')">
+            <span class="icon">🎨</span><span>Pic Studio</span>
+        </button>
+        <button id="nav-tools" class="nav-btn" onclick="openSection('tools')">
+            <span class="icon">✨</span><span>Stylish & QR</span>
+        </button>
+    </div>
+
+    <!-- ১. ভিডিও ডাউনলোডার -->
+    <div id="sec-saver" class="card">
         <div class="badges">
             <span class="badge">📘 Facebook</span>
             <span class="badge">🎵 TikTok</span>
             <span class="badge">📸 Instagram</span>
         </div>
         <input type="text" id="video-url" placeholder="Paste Facebook, TikTok or Insta link...">
-        <button class="action-btn" onclick="processVideo()">Download Video</button>
-        <div id="loading">⏳ Processing video, please wait...</div>
-        <div id="status-msg"></div>
+        <button class="btn-main" onclick="processVideo()">Download Video</button>
+        <div id="loading" class="status-text" style="display:none; color:#ffcc00;">⏳ Processing video, please wait...</div>
+        <div id="status-msg" class="status-text" style="color:#ff5555;"></div>
 
-        <div id="result-box">
-            <p id="video-title" style="font-size: 14px; color: #ddd;"></p>
+        <div id="result-box" style="display:none; margin-top:12px;">
+            <p id="video-title" style="font-size: 13px; color: #ddd;"></p>
             <a id="dl-hd" class="btn-green" href="#" target="_blank">⬇️ Download HD Video</a>
             <a id="dl-mp3" class="btn-orange" href="#" target="_blank">🎵 Download Audio (MP3)</a>
         </div>
     </div>
 
-    <!-- সেকশন ২: ভিডিও এডিটর -->
-    <div id="section-vedit" class="card" style="display: none;">
-        <label class="upload-label" for="vid-input">
-            🎥 Tap to Select Video from Gallery
-            <input type="file" id="vid-input" accept="video/*" style="display: none;" onchange="loadVideo(event)">
+    <!-- ২. ইমেজ টু পিডিএফ (Image to PDF) -->
+    <div id="sec-pdf" class="card" style="display: none;">
+        <h4 style="margin: 0 0 8px; color: #58a6ff;">📄 Photo to PDF Converter</h4>
+        <p style="font-size: 12px; color: #8b949e; margin-top: 0;">Select 1 or multiple photos (NID, Notes, Docs) to make a PDF</p>
+        <label class="upload-label" for="pdf-input">
+            📁 Tap to Select Photos from Gallery
+            <input type="file" id="pdf-input" accept="image/*" multiple style="display: none;" onchange="previewPdfFiles()">
         </label>
+        <p id="pdf-count" class="status-text" style="color: #3fb950;"></p>
+        <button id="pdf-btn" class="btn-green" style="display:none;" onclick="createPDF()">⬇️ Create & Download PDF</button>
+    </div>
 
-        <video id="video-player" controls playsinline></video>
+    <!-- ৩. ভয়েস টু টেক্সট (Voice Typing Bangla & English) -->
+    <div id="sec-voice" class="card" style="display: none;">
+        <h4 style="margin: 0 0 8px; color: #58a6ff;">🎙️ Voice to Text (Bangla & English)</h4>
+        <p style="font-size: 12px; color: #8b949e; margin-top: 0;">Speak into mic and it will type automatically!</p>
+        <select id="voice-lang">
+            <option value="bn-BD">🇧🇩 বাংলা (Bangla)</option>
+            <option value="en-US">🇺🇸 English</option>
+        </select>
+        <textarea id="voice-output" rows="4" placeholder="Your spoken words will appear here..."></textarea>
+        <button id="mic-btn" class="btn-main" onclick="startVoice()">🎙️ Tap & Start Speaking</button>
+        <button class="btn-green" onclick="copyVoiceText()">📋 Copy Text</button>
+    </div>
 
-        <div id="vedit-controls" style="display: none;">
-            <p style="font-size: 12px; color: #aaa; margin-bottom: 5px;">Apply Video Color Filter:</p>
-            <div class="filter-grid">
-                <button class="filter-btn selected" onclick="applyVidFilter('none', this)">✨ Normal</button>
-                <button class="filter-btn" onclick="applyVidFilter('brightness(120%) contrast(115%) saturate(135%)', this)">☀️ Cinema HD</button>
-                <button class="filter-btn" onclick="applyVidFilter('grayscale(100%) contrast(125%)', this)">🖤 Noir B&W</button>
-                <button class="filter-btn" onclick="applyVidFilter('sepia(65%) contrast(110%)', this)">🌅 Retro</button>
-                <button class="filter-btn" onclick="applyVidFilter('contrast(135%) saturate(150%)', this)">🔥 Boost</button>
-                <button class="filter-btn" onclick="applyVidFilter('hue-rotate(90deg) saturate(130%)', this)">🌈 Neon</button>
-            </div>
-            <button class="btn-orange" style="margin-top: 14px;" onclick="captureFrame()">📸 Capture HD Photo from Video</button>
-            <button class="btn-green" style="margin-top: 8px;" onclick="exportEditedVideo()">⬇️ Save Edited Video</button>
-            <p id="vedit-status" style="font-size: 12px; color: #ffcc00; margin-top: 8px;"></p>
+    <!-- ৪. চাকরির আবেদন ও পাসপোর্ট সাইজ ফটো মেকার -->
+    <div id="sec-job" class="card" style="display: none;">
+        <h4 style="margin: 0 0 8px; color: #58a6ff;">🪪 Job & Passport Photo Resizer</h4>
+        <p style="font-size: 12px; color: #8b949e; margin-top: 0;">Convert any photo to exact Govt Job / Teletalk size</p>
+        <label class="upload-label" for="job-input">
+            📁 Select Photo or Signature from Gallery
+            <input type="file" id="job-input" accept="image/*" style="display: none;" onchange="loadJobImg(event)">
+        </label>
+        <canvas id="job-canvas"></canvas>
+        <div id="job-controls" style="display: none;">
+            <button class="btn-green" onclick="saveJobSize(300, 300, 'Job_Photo_300x300.jpg')">⬇️ Save Photo (300×300 px • Under 100KB)</button>
+            <button class="btn-orange" onclick="saveJobSize(300, 80, 'Job_Signature_300x80.jpg')">✍️ Save Signature (300×80 px • Under 60KB)</button>
+            <button class="btn-main" onclick="saveJobSize(413, 531, 'Passport_Size_Photo.jpg')">🛂 Save Passport Size (35×45 mm)</button>
         </div>
     </div>
 
-    <!-- সেকশন ৩: পিক এডিটর -->
-    <div id="section-pic" class="card" style="display: none;">
+    <!-- ৫. পিক স্টুডিও -->
+    <div id="sec-pic" class="card" style="display: none;">
         <label class="upload-label" for="pic-input">
             🖼️ Tap to Select Photo from Gallery
             <input type="file" id="pic-input" accept="image/*" style="display: none;" onchange="loadImage(event)">
         </label>
-
         <canvas id="pic-canvas"></canvas>
 
         <div id="editor-controls" style="display: none;">
-            <p style="font-size: 12px; color: #aaa; margin-bottom: 5px;">Choose Photo Filter:</p>
+            <input type="text" id="pic-text" placeholder="Add watermark or text on photo..." oninput="drawCanvas()" style="margin-top:10px;">
             <div class="filter-grid">
                 <button class="filter-btn selected" onclick="applyFilter('none', this)">✨ Original</button>
                 <button class="filter-btn" onclick="applyFilter('brightness(120%) contrast(115%) saturate(130%)', this)">☀️ HD Vivid</button>
@@ -114,11 +161,27 @@
                 <button class="filter-btn" onclick="applyFilter('contrast(135%) saturate(150%)', this)">🔥 Dramatic</button>
                 <button class="filter-btn" onclick="applyFilter('brightness(115%) blur(1px)', this)">🌸 Soft Glow</button>
             </div>
-            <button class="btn-green" style="margin-top: 15px;" onclick="saveEditedPic()">⬇️ Save Edited Photo</button>
+            <button class="btn-green" style="margin-top: 12px;" onclick="saveEditedPic(0.92)">⬇️ Save High Quality (HD)</button>
+            <button class="btn-orange" onclick="saveEditedPic(0.45)">📉 Compress & Save (Low KB)</button>
         </div>
     </div>
 
-    <button class="btn-share" onclick="shareBot()">📤 Share Bot with Friends</button>
+    <!-- ৬. স্টাইলিশ ফন্ট ও QR টুলস -->
+    <div id="sec-tools" class="card" style="display: none;">
+        <h4 style="margin: 0 0 8px; color: #f778ba;">✨ Stylish Name & Bio Generator</h4>
+        <input type="text" id="style-input" placeholder="Type your name (e.g. Hazrat Ali)..." oninput="makeStylish()">
+        <div id="style-results"></div>
+
+        <div class="tool-divider">
+            <h4 style="margin: 0 0 8px; color: #58a6ff;">📱 Instant QR Code Maker</h4>
+            <input type="text" id="qr-input" placeholder="Enter any link, number or text...">
+            <button class="btn-main" onclick="generateQR()">Generate QR Code</button>
+            <img id="qr-image" class="qr-img" alt="QR Code">
+            <a id="dl-qr" class="btn-green" style="display:none;" download="QuickSave_QR.png">⬇️ Download QR Image</a>
+        </div>
+    </div>
+
+    <button class="btn-share" onclick="shareBot()">📤 Share This Super App with Friends</button>
 
     <script>
         function triggerAd() {
@@ -127,120 +190,142 @@
             }
         }
 
-        function switchTab(tab) {
-            document.getElementById('tab-video').classList.remove('active');
-            document.getElementById('tab-vedit').classList.remove('active');
-            document.getElementById('tab-pic').classList.remove('active');
-            
-            document.getElementById('section-video').style.display = 'none';
-            document.getElementById('section-vedit').style.display = 'none';
-            document.getElementById('section-pic').style.display = 'none';
+        function openSection(sec) {
+            ['saver', 'pdf', 'voice', 'job', 'pic', 'tools'].forEach(name => {
+                document.getElementById('nav-' + name).classList.remove('active');
+                document.getElementById('sec-' + name).style.display = 'none';
+            });
+            document.getElementById('nav-' + sec).classList.add('active');
+            document.getElementById('sec-' + sec).style.display = 'block';
+        }
 
-            if (tab === 'video') {
-                document.getElementById('tab-video').classList.add('active');
-                document.getElementById('section-video').style.display = 'block';
-            } else if (tab === 'vedit') {
-                document.getElementById('tab-vedit').classList.add('active');
-                document.getElementById('section-vedit').style.display = 'block';
-            } else {
-                document.getElementById('tab-pic').classList.add('active');
-                document.getElementById('section-pic').style.display = 'block';
+        // Image to PDF
+        function previewPdfFiles() {
+            const files = document.getElementById('pdf-input').files;
+            if (files.length > 0) {
+                document.getElementById('pdf-count').innerText = "✅ " + files.length + " photo(s) selected!";
+                document.getElementById('pdf-btn').style.display = 'block';
             }
         }
-
-        // Video Editor Logic
-        let currentVidFilter = 'none';
-
-        function loadVideo(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const player = document.getElementById('video-player');
-            player.src = URL.createObjectURL(file);
-            player.style.display = 'block';
-            document.getElementById('vedit-controls').style.display = 'block';
-            document.getElementById('vedit-status').innerText = "";
-        }
-
-        function applyVidFilter(filterVal, btn) {
-            currentVidFilter = filterVal;
-            const player = document.getElementById('video-player');
-            player.style.filter = filterVal;
-            document.querySelectorAll('#vedit-controls .filter-btn').forEach(b => b.classList.remove('selected'));
-            btn.classList.add('selected');
-        }
-
-        function captureFrame() {
+        async function createPDF() {
+            const files = document.getElementById('pdf-input').files;
+            if (!files.length || !window.jspdf) return;
             triggerAd();
-            const player = document.getElementById('video-player');
-            const canvas = document.createElement('canvas');
-            canvas.width = player.videoWidth || 640;
-            canvas.height = player.videoHeight || 360;
-            const ctx = canvas.getContext('2d');
-            ctx.filter = currentVidFilter;
-            ctx.drawImage(player, 0, 0, canvas.width, canvas.height);
-
-            const link = document.createElement('a');
-            link.download = 'QuickSave_Video_Snapshot.jpg';
-            link.href = canvas.toDataURL('image/jpeg', 0.95);
-            link.click();
-            document.getElementById('vedit-status').innerText = "✅ Snapshot saved to your downloads!";
+            const { jsPDF } = window.jspdf;
+            const doc = new jsPDF();
+            for (let i = 0; i < files.length; i++) {
+                const imgData = await new Promise(resolve => {
+                    const reader = new FileReader();
+                    reader.onload = e => resolve(e.target.result);
+                    reader.readAsDataURL(files[i]);
+                });
+                if (i > 0) doc.addPage();
+                doc.addImage(imgData, 'JPEG', 10, 10, 190, 0);
+            }
+            doc.save('QuickSave_Document.pdf');
         }
 
-        function exportEditedVideo() {
+        // Voice Typing
+        function startVoice() {
+            const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+            if (!SpeechRecognition) {
+                alert("Voice typing is supported in Chrome/Android browsers.");
+                return;
+            }
             triggerAd();
-            const player = document.getElementById('video-player');
-            const status = document.getElementById('vedit-status');
-            if (!player.src) return;
+            const recognition = new SpeechRecognition();
+            recognition.lang = document.getElementById('voice-lang').value;
+            const btn = document.getElementById('mic-btn');
+            btn.innerText = "🔴 Listening... Speak now";
+            btn.style.background = "#da3633";
 
-            status.innerText = "⏳ Rendering filtered video... Please wait until video plays through.";
-            const canvas = document.createElement('canvas');
-            canvas.width = player.videoWidth || 480;
-            canvas.height = player.videoHeight || 854;
-            const ctx = canvas.getContext('2d');
-
-            const stream = canvas.captureStream(24);
-            const recorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
-            const chunks = [];
-
-            recorder.ondataavailable = e => { if (e.data.size > 0) chunks.push(e.data); };
-            recorder.onstop = () => {
-                const blob = new Blob(chunks, { type: 'video/webm' });
-                const url = URL.createObjectURL(blob);
-                const a = document.createElement('a');
-                a.href = url;
-                a.download = 'QuickSave_Edited_Video.webm';
-                a.click();
-                status.innerText = "✅ Edited video saved!";
+            recognition.onresult = function(event) {
+                const transcript = event.results[0][0].transcript;
+                const box = document.getElementById('voice-output');
+                box.value += (box.value ? " " : "") + transcript;
             };
-
-            player.currentTime = 0;
-            player.play();
-            recorder.start();
-
-            function renderFrame() {
-                if (player.paused || player.ended) {
-                    recorder.stop();
-                    return;
-                }
-                ctx.filter = currentVidFilter;
-                ctx.drawImage(player, 0, 0, canvas.width, canvas.height);
-                requestAnimationFrame(renderFrame);
-            }
-            renderFrame();
+            recognition.onend = function() {
+                btn.innerText = "🎙️ Tap & Start Speaking";
+                btn.style.background = "";
+            };
+            recognition.start();
+        }
+        function copyVoiceText() {
+            const box = document.getElementById('voice-output');
+            if (!box.value) return;
+            navigator.clipboard.writeText(box.value);
+            alert("Text Copied!");
         }
 
-        // Pic Editor Logic
+        // Job Photo Maker
+        let jobImg = new Image();
+        function loadJobImg(e) {
+            const file = e.target.files[0];
+            if (!file) return;
+            const reader = new FileReader();
+            reader.onload = function(ev) {
+                jobImg.onload = function() {
+                    const c = document.getElementById('job-canvas');
+                    c.style.display = 'block';
+                    c.width = 250;
+                    c.height = 250;
+                    c.getContext('2d').drawImage(jobImg, 0, 0, 250, 250);
+                    document.getElementById('job-controls').style.display = 'block';
+                };
+                jobImg.src = ev.target.result;
+            };
+            reader.readAsDataURL(file);
+        }
+        function saveJobSize(w, h, fileName) {
+            triggerAd();
+            const c = document.createElement('canvas');
+            c.width = w;
+            c.height = h;
+            const ctx = c.getContext('2d');
+            ctx.fillStyle = "#ffffff";
+            ctx.fillRect(0, 0, w, h);
+            ctx.drawImage(jobImg, 0, 0, w, h);
+            const link = document.createElement('a');
+            link.download = fileName;
+            link.href = c.toDataURL('image/jpeg', 0.85);
+            link.click();
+        }
+
+        // Stylish Text Maker
+        function makeStylish() {
+            const text = document.getElementById('style-input').value.trim();
+            const box = document.getElementById('style-results');
+            if (!text) { box.innerHTML = ""; return; }
+            const styles = [
+                "★彡[" + text + "]彡★",
+                "꧁༒☬" + text + "☬༒꧂",
+                "⚡" + text.toUpperCase() + "⚡",
+                "✿•‿•" + text + "•‿•✿",
+                "♛ " + text + " ♛"
+            ];
+            box.innerHTML = styles.map(s => `
+                <div class="font-box">
+                    <span style="font-size:14px; color:#fff;">${s}</span>
+                    <button class="copy-mini" onclick="copyStyle('${s}')">Copy</button>
+                </div>
+            `).join('');
+        }
+        function copyStyle(str) {
+            triggerAd();
+            navigator.clipboard.writeText(str);
+            alert("Copied: " + str);
+        }
+
+        // Pic Studio
         let originalImg = new Image();
         let currentFilter = 'none';
-
         function loadImage(event) {
             const file = event.target.files[0];
             if (!file) return;
             const reader = new FileReader();
             reader.onload = function(e) {
                 originalImg.onload = function() {
-                    const canvas = document.getElementById('pic-canvas');
-                    canvas.style.display = 'block';
+                    document.getElementById('pic-canvas').style.display = 'block';
                     document.getElementById('editor-controls').style.display = 'block';
                     drawCanvas();
                 };
@@ -248,14 +333,12 @@
             };
             reader.readAsDataURL(file);
         }
-
         function applyFilter(filterValue, btn) {
             currentFilter = filterValue;
             document.querySelectorAll('#editor-controls .filter-btn').forEach(b => b.classList.remove('selected'));
             btn.classList.add('selected');
             drawCanvas();
         }
-
         function drawCanvas() {
             const canvas = document.getElementById('pic-canvas');
             const ctx = canvas.getContext('2d');
@@ -263,86 +346,20 @@
             canvas.height = originalImg.height;
             ctx.filter = currentFilter;
             ctx.drawImage(originalImg, 0, 0, canvas.width, canvas.height);
+            const txt = document.getElementById('pic-text').value.trim();
+            if (txt) {
+                ctx.filter = 'none';
+                const fontSize = Math.max(24, Math.floor(canvas.width / 15));
+                ctx.font = "bold " + fontSize + "px sans-serif";
+                ctx.fillStyle = "rgba(255, 255, 255, 0.9)";
+                ctx.strokeStyle = "rgba(0, 0, 0, 0.8)";
+                ctx.lineWidth = Math.max(3, fontSize / 10);
+                ctx.textAlign = "center";
+                ctx.strokeText(txt, canvas.width / 2, canvas.height - fontSize);
+                ctx.fillText(txt, canvas.width / 2, canvas.height - fontSize);
+            }
         }
-
-        function saveEditedPic() {
+        function saveEditedPic(quality) {
             triggerAd();
             const canvas = document.getElementById('pic-canvas');
-            const link = document.createElement('a');
-            link.download = 'QuickSave_Edited_Photo.jpg';
-            link.href = canvas.toDataURL('image/jpeg', 0.92);
-            link.click();
-        }
-
-        function shareBot() {
-            const botLink = "https://" + "t.me" + "/QuickSaveVideo26_bot";
-            const shareText = "Download Videos + Edit Videos & Photos for FREE in 3 seconds! 🔥🎬🎨";
-            const shareUrl = "https://" + "t.me" + "/share/url?url=" + encodeURIComponent(botLink) + "&text=" + encodeURIComponent(shareText);
-            if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) {
-                window.Telegram.WebApp.openTelegramLink(shareUrl);
-            } else {
-                window.open(shareUrl, "_blank");
-            }
-        }
-
-        async function processVideo() {
-            const url = document.getElementById('video-url').value.trim();
-            const statusMsg = document.getElementById('status-msg');
-            statusMsg.innerText = "";
-
-            if (!url) {
-                statusMsg.innerText = "⚠️ Please paste a Facebook, TikTok, or Instagram link!";
-                return;
-            }
-
-            triggerAd();
-            document.getElementById('loading').style.display = 'block';
-            document.getElementById('result-box').style.display = 'none';
-
-            if (url.includes("tiktok.com")) {
-                try {
-                    const targetApi = "https://" + "tikwm.com" + "/api/?url=" + encodeURIComponent(url);
-                    const proxyUrl = "https://" + "api.allorigins.win" + "/raw?url=" + encodeURIComponent(targetApi);
-                    let res = await fetch(proxyUrl);
-                    let data = await res.json();
-                    document.getElementById('loading').style.display = 'none';
-
-                    if (data && data.code === 0 && data.data) {
-                        document.getElementById('video-title').innerText = data.data.title || "TikTok Video Ready!";
-                        document.getElementById('dl-hd').href = data.data.play;
-                        document.getElementById('dl-mp3').href = data.data.music;
-                        document.getElementById('dl-mp3').style.display = 'block';
-                        document.getElementById('result-box').style.display = 'block';
-                        return;
-                    }
-                } catch (e) {}
-            }
-
-            try {
-                const cobaltHost = "https://" + "api.cobalt.tools" + "/";
-                const response = await fetch(cobaltHost, {
-                    method: "POST",
-                    headers: { "Accept": "application/json", "Content-Type": "application/json" },
-                    body: JSON.stringify({ url: url })
-                });
-                const result = await response.json();
-                document.getElementById('loading').style.display = 'none';
-
-                if (result && (result.url || (result.picker && result.picker.length > 0))) {
-                    const finalUrl = result.url || result.picker[0].url;
-                    document.getElementById('video-title').innerText = "Video Ready to Save!";
-                    document.getElementById('dl-hd').href = finalUrl;
-                    document.getElementById('dl-mp3').style.display = 'none';
-                    document.getElementById('result-box').style.display = 'block';
-                } else {
-                    statusMsg.innerText = "❌ Could not fetch video! Make sure the video is Public.";
-                }
-            } catch (err) {
-                document.getElementById('loading').style.display = 'none';
-                statusMsg.innerText = "⚠️ Server busy or private video. Try another link!";
-            }
-        }
-    </script>
-
-</body>
-</html>
+            const
