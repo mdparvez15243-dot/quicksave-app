@@ -1,268 +1,312 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>QuickSave Pro</title>
+<title>QuickSave File Tools</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:12px 12px 84px;font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#1e1b4b,#090e1a 55%,#04060c);color:#f8fafc;text-align:center}
-.top{background:#11192c;border:1px solid #2b3c63;border-radius:20px;padding:13px;margin-bottom:12px}
-.row{display:flex;justify-content:space-between;align-items:center;gap:8px}
-h2{margin:0;font-size:18px;color:#38bdf8}
-.sub{margin:2px 0 0;font-size:11px;color:#94a3b8}
-.pill{border:1px solid #38bdf8;background:#172554;color:#e0f2fe;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:700}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
-.tile{background:#11192c;border:1.5px solid #22304f;border-radius:18px;padding:10px 4px;color:#e2e8f0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px}
-.tile.on{border-color:#38bdf8;background:#172554;box-shadow:0 0 14px rgba(56,189,248,.28)}
-.ic{width:40px;height:40px;border-radius:13px;display:flex;align-items:center;justify-content:center;font-size:19px}
-.c1{background:linear-gradient(135deg,#0284c7,#38bdf8)}
-.c2{background:linear-gradient(135deg,#059669,#34d399)}
-.c3{background:linear-gradient(135deg,#d97706,#fbbf24)}
-.c4{background:linear-gradient(135deg,#7c3aed,#c084fc)}
-.c5{background:linear-gradient(135deg,#db2777,#f472b6)}
-.c6{background:linear-gradient(135deg,#e11d48,#fb7185)}
+body{margin:0;padding:12px 12px 84px;font-family:system-ui,sans-serif;background:#080c16;color:#f8fafc;text-align:center}
+.top{background:#11192c;border:1px solid #28385c;border-radius:18px;padding:13px;margin-bottom:12px;display:flex;justify-content:space-between;align-items:center}
+.top h2{margin:0;font-size:17px;color:#38bdf8}
+.top p{margin:2px 0 0;font-size:11px;color:#94a3b8}
+.lang{border:1px solid #38bdf8;background:#172554;color:#e0f2fe;padding:6px 12px;border-radius:99px;font-size:11px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.tile{background:#11192c;border:1.5px solid #22304f;border-radius:16px;padding:10px 4px;color:#e2e8f0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px}
+.tile.on{border-color:#38bdf8;background:#172554}
+.ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px}
+.c1{background:#0284c7}.c2{background:#059669}.c3{background:#d97706}
+.c4{background:#e11d48}.c5{background:#7c3aed}.c6{background:#db2777}
 .card{background:#11192c;border:1px solid #243456;border-radius:18px;padding:14px;margin-bottom:12px}
-input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #263659;background:#070b14;color:#fff;font-size:14px;margin-bottom:9px}
-.btn{width:100%;border:none;border-radius:99px;padding:13px;font-size:14px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0284c7,#2563eb);margin-top:6px}
-.g{background:linear-gradient(90deg,#059669,#10b981)}
-.o{background:linear-gradient(90deg,#d97706,#f59e0b)}
-.p{background:linear-gradient(90deg,#db2777,#9333ea)}
+input{width:100%;padding:12px;border-radius:12px;border:1.5px solid #263659;background:#070b14;color:#fff;font-size:14px;margin-bottom:9px}
+.btn,.dl{width:100%;border:none;border-radius:99px;padding:13px;font-size:14px;font-weight:800;color:#fff;background:#0284c7;margin-top:6px;display:block;text-decoration:none}
+.g{background:#059669}.o{background:#d97706}.p{background:#9333ea}
 .up{display:block;border:2px dashed #38bdf8;border-radius:14px;padding:14px;color:#7dd3fc;font-size:13px;font-weight:700;background:#070b14;margin-bottom:9px}
 canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px solid #263659;display:none}
-.out{background:#070b14;border:1px solid #263659;border-radius:12px;padding:11px;margin-top:9px;font-size:13px;color:#34d399;white-space:pre-wrap;word-break:break-word;text-align:left;line-height:1.5}
+.out{background:#070b14;border:1px solid #263659;border-radius:12px;padding:10px;margin-top:9px;font-size:13px;color:#34d399;word-break:break-word}
+.swatch{height:38px;border-radius:10px;margin-top:8px;border:1px solid #334155;display:none}
 .dock{position:fixed;bottom:0;left:0;right:0;background:#090e1a;border-top:1px solid #22304f;padding:10px 12px}
 </style>
 </head>
 <body>
 <div class="top">
-  <div class="row">
-    <div style="text-align:left">
-      <h2>QuickSave V2</h2>
-      <p class="sub" id="sub">Free Pro Skills &amp; Tools</p>
-    </div>
-    <button type="button" class="pill" id="lb" onclick="toggleLang()">বাংলা</button>
+  <div style="text-align:left">
+    <h2>QuickSave Utility</h2>
+    <p id="sub">Real File &amp; Device Tools</p>
   </div>
+  <button type="button" class="lang" id="lb" onclick="flipLang()">EN</button>
 </div>
 
 <div class="grid">
-  <button type="button" class="tile on" id="t-prompt" onclick="openTab('prompt')"><span class="ic c1">🤖</span>Prompt</button>
-  <button type="button" class="tile" id="t-seo" onclick="openTab('seo')"><span class="ic c2">📈</span>SEO Tags</button>
-  <button type="button" class="tile" id="t-ads" onclick="openTab('ads')"><span class="ic c3">📣</span>Ad Copy</button>
-  <button type="button" class="tile" id="t-free" onclick="openTab('free')"><span class="ic c4">💼</span>Freelance</button>
-  <button type="button" class="tile" id="t-eng" onclick="openTab('eng')"><span class="ic c5">🗣️</span>English</button>
-  <button type="button" class="tile" id="t-saver" onclick="openTab('saver')"><span class="ic c6">🎬</span>Video</button>
-  <button type="button" class="tile" id="t-job" onclick="openTab('job')"><span class="ic c2">🪪</span>Job Pic</button>
-  <button type="button" class="tile" id="t-qr" onclick="openTab('qr')"><span class="ic c4">📶</span>QR WiFi</button>
-  <button type="button" class="tile" id="t-util" onclick="openTab('util')"><span class="ic c1">🔐</span>Pass/Age</button>
+  <button type="button" class="tile on" id="t-vid" onclick="tab('vid')"><span class="ic c1">🎬</span>Video</button>
+  <button type="button" class="tile" id="t-job" onclick="tab('job')"><span class="ic c2">🪪</span>Job Pic</button>
+  <button type="button" class="tile" id="t-kb" onclick="tab('kb')"><span class="ic c3">📉</span>Photo KB</button>
+  <button type="button" class="tile" id="t-pdf" onclick="tab('pdf')"><span class="ic c4">📄</span>Img to PDF</button>
+  <button type="button" class="tile" id="t-qr" onclick="tab('qr')"><span class="ic c5">📶</span>WiFi / QR</button>
+  <button type="button" class="tile" id="t-col" onclick="tab('col')"><span class="ic c6">🎯</span>Color Pick</button>
 </div>
 
-<div id="p-prompt" class="card">
-  <select id="pr-m">
-    <option value="yt">YouTube / Reels Script</option>
-    <option value="fb">Facebook Sales Ad</option>
-    <option value="gig">Fiverr Gig SEO</option>
-  </select>
-  <input id="pr-i" placeholder="Topic (e.g. Phone Review)">
-  <button type="button" class="btn" onclick="makePrompt()">Create AI Prompt</button>
-  <div id="pr-o" class="out" style="display:none"></div>
-  <button type="button" class="btn g" onclick="copyId('pr-o')">Copy Prompt</button>
-</div>
-
-<div id="p-seo" class="card" style="display:none">
-  <input id="seo-i" placeholder="Keyword (e.g. Video Editing)">
-  <button type="button" class="btn g" onclick="makeSeo()">Generate Titles &amp; Tags</button>
-  <div id="seo-o" class="out" style="display:none"></div>
-  <button type="button" class="btn" onclick="copyId('seo-o')">Copy SEO</button>
-</div>
-
-<div id="p-ads" class="card" style="display:none">
-  <input id="ad-p" placeholder="Product name">
-  <input id="ad-f" placeholder="Price / Offer">
-  <button type="button" class="btn o" onclick="makeAd()">Write Ad Copy</button>
-  <div id="ad-o" class="out" style="display:none"></div>
-  <button type="button" class="btn g" onclick="copyId('ad-o')">Copy Ad</button>
-</div>
-
-<div id="p-free" class="card" style="display:none">
-  <input id="fr-s" placeholder="Skill (e.g. Canva Design)">
-  <input id="fr-r" type="number" placeholder="Price (USD)" value="50">
-  <input id="fr-c" type="number" placeholder="Fee %" value="10">
-  <button type="button" class="btn" onclick="makeFree()">Proposal &amp; Net Pay</button>
-  <div id="fr-o" class="out" style="display:none"></div>
-  <button type="button" class="btn g" onclick="copyId('fr-o')">Copy Proposal</button>
-</div>
-
-<div id="p-eng" class="card" style="display:none">
-  <button type="button" class="btn p" onclick="nextEng()">Next English Lesson</button>
-  <div id="eng-o" class="out">Could you share the deadline?\nবাংলা: আপনি কি শেষ সময়টি জানাতে পারবেন?</div>
-</div>
-
-<div id="p-saver" class="card" style="display:none">
-  <input id="v-u" placeholder="Paste TikTok / FB / IG link">
-  <button type="button" class="btn" onclick="getVid()">Get Video / MP3</button>
+<div id="p-vid" class="card">
+  <input id="v-u" placeholder="TikTok পাবলিক ভিডিও লিংক দিন">
+  <button type="button" class="btn" onclick="getVid()">ভিডিও ও MP3 আনুন</button>
   <div id="v-o" class="out" style="display:none"></div>
-  <button type="button" class="btn g" id="v-hd" style="display:none" onclick="openSaved(0)">Download HD</button>
-  <button type="button" class="btn o" id="v-mp" style="display:none" onclick="openSaved(1)">Download MP3</button>
+  <button type="button" class="btn g" id="v-hd" style="display:none" onclick="openV(0)">HD ভিডিও খুলুন</button>
+  <button type="button" class="btn o" id="v-mp" style="display:none" onclick="openV(1)">MP3 অডিও খুলুন</button>
 </div>
 
 <div id="p-job" class="card" style="display:none">
-  <label class="up" for="j-f">Choose Photo or Signature<input type="file" id="j-f" accept="image/*" style="display:none" onchange="readJob(this)"></label>
-  <button type="button" class="btn g" onclick="cutJob(300,300)">Job Photo (300x300)</button>
-  <button type="button" class="btn o" onclick="cutJob(300,80)">Signature (300x80)</button>
-  <button type="button" class="btn" onclick="cutJob(413,531)">Passport (35x45 mm)</button>
-  <img id="j-im" class="res" alt="Result">
+  <label class="up" for="j-f">ছবি বা স্বাক্ষর বাছাই করুন<input type="file" id="j-f" accept="image/*" style="display:none" onchange="loadJob(this)"></label>
+  <button type="button" class="btn g" onclick="cutJob(300,300,100,'job_300x300.jpg')">চাকরির ছবি (300x300 • &lt;100KB)</button>
+  <button type="button" class="btn o" onclick="cutJob(300,80,60,'sign_300x80.jpg')">স্বাক্ষর (300x80 • &lt;60KB)</button>
+  <button type="button" class="btn" onclick="cutJob(413,531,200,'passport.jpg')">পাসপোর্ট (413x531 px)</button>
+  <div id="j-info" class="out" style="display:none"></div>
+  <img id="j-im" class="res" alt="Job Result">
+  <a id="j-dl" class="dl g" style="display:none">ফাইল ডাউনলোড করুন</a>
+</div>
+
+<div id="p-kb" class="card" style="display:none">
+  <label class="up" for="k-f">যেকোনো বড় ছবি নিন<input type="file" id="k-f" accept="image/*" style="display:none" onchange="loadKb(this)"></label>
+  <input id="k-max" type="number" value="50" placeholder="সর্বোচ্চ KB (যেমন 50 বা 100)">
+  <button type="button" class="btn o" onclick="shrinkKb()">ছবির KB কমান</button>
+  <div id="k-info" class="out" style="display:none"></div>
+  <img id="k-im" class="res" alt="Compressed">
+  <a id="k-dl" class="dl g" style="display:none">কম KB ছবি নামান</a>
+</div>
+
+<div id="p-pdf" class="card" style="display:none">
+  <label class="up" for="d-f">১ বা একাধিক ছবি বাছাই করুন<input type="file" id="d-f" accept="image/*" multiple style="display:none" onchange="countPdf(this)"></label>
+  <div id="d-info" class="out" style="display:none"></div>
+  <button type="button" class="btn" onclick="buildPdf()">আসল PDF ফাইল বানান</button>
+  <a id="d-dl" class="dl g" style="display:none" download="QuickSave_Docs.pdf">PDF ডাউনলোড করুন</a>
 </div>
 
 <div id="p-qr" class="card" style="display:none">
-  <input id="q-t" placeholder="Link, text or WiFi name">
-  <input id="q-p" placeholder="WiFi password (optional)">
-  <button type="button" class="btn" onclick="makeQr()">Generate QR</button>
-  <img id="q-im" class="res" alt="QR">
+  <input id="q-t" placeholder="লিংক, লেখা বা WiFi নাম">
+  <input id="q-p" placeholder="WiFi পাসওয়ার্ড (সাধারণ QR হলে ফাঁকা রাখুন)">
+  <button type="button" class="btn p" onclick="makeQr()">QR ছবি তৈরি করুন</button>
+  <img id="q-im" class="res" alt="QR Code">
 </div>
 
-<div id="p-util" class="card" style="display:none">
-  <button type="button" class="btn" onclick="makePw()">Generate 14-Char Password</button>
-  <div id="pw-o" class="out" style="display:none"></div>
-  <input id="dob" type="date" style="margin-top:10px">
-  <button type="button" class="btn g" onclick="makeAge()">Calculate Age</button>
-  <div id="ag-o" class="out" style="display:none"></div>
+<div id="p-col" class="card" style="display:none">
+  <label class="up" for="c-f">ছবি নিন এবং রঙের ওপর ট্যাপ করুন<input type="file" id="c-f" accept="image/*" style="display:none" onchange="loadCol(this)"></label>
+  <canvas id="c-can" onclick="pickCol(event)"></canvas>
+  <div id="c-sw" class="swatch"></div>
+  <div id="c-out" class="out" style="display:none"></div>
 </div>
 
 <div class="dock">
-  <button type="button" class="btn p" style="margin:0" onclick="shareBot()">Share QuickSave V2</button>
+  <button type="button" class="btn p" style="margin:0" onclick="shareMe()">বন্ধুদের সাথে শেয়ার করুন</button>
 </div>
 
 <script>
 var P = String.fromCharCode(104,116,116,112,115,58,47,47);
 var S = String.fromCharCode(47);
-var tabs = ["prompt","seo","ads","free","eng","saver","job","qr","util"];
-var bn = false, links = ["",""], engI = 0, jobImg = new Image();
-var engList = [
-  "Could you share the deadline?\nবাংলা: আপনি কি শেষ সময়টি জানাতে পারবেন?",
-  "I will send the file shortly.\nবাংলা: আমি কিছুক্ষণের মধ্যে ফাইলটি পাঠাচ্ছি।",
-  "Let me know if you need changes.\nবাংলা: কোনো পরিবর্তনের দরকার হলে জানাবেন।"
-];
+var keys = ["vid","job","kb","pdf","qr","col"];
+var isBn = true, vLinks = ["",""], jImg = new Image(), kImg = new Image(), kOrig = 0, pdfFiles = [], cImg = new Image();
+
+var adTag = document.createElement("script");
+adTag.src = P + "libtl.com" + S + "sdk.js";
+adTag.setAttribute("data-zone", "12530696");
+adTag.setAttribute("data-sdk", "show_12530696");
+document.head.appendChild(adTag);
+
 function g(id){ return document.getElementById(id); }
-function show(id, txt){ var el = g(id); el.style.display = "block"; el.innerText = txt; }
-function toggleLang(){
-  bn = !bn;
-  g("lb").innerText = bn ? "EN" : "বাংলা";
-  g("sub").innerText = bn ? "পেইড স্কিল ও স্মার্ট টুলস — ফ্রি" : "Free Pro Skills & Tools";
+function pingAd(){ try { if (typeof window.show_12530696 === "function") window.show_12530696().catch(function(){}); } catch(e){} }
+function msg(id, t){ var el = g(id); el.style.display = "block"; el.innerText = t; }
+function kbOf(dataUrl){ return Math.round(((dataUrl.length - dataUrl.indexOf(",") - 1) * 0.75) / 1024 * 10) / 10; }
+function flipLang(){
+  isBn = !isBn;
+  g("lb").innerText = isBn ? "EN" : "বাংলা";
+  g("sub").innerText = isBn ? "সরাসরি ফাইল ও ডিভাইস টুলস" : "Real File & Device Tools";
 }
-function openTab(k){
-  for (var i = 0; i < tabs.length; i++) {
-    var x = tabs[i];
+function tab(k){
+  for (var i = 0; i < keys.length; i++) {
+    var x = keys[i];
     g("p-" + x).style.display = x === k ? "block" : "none";
     g("t-" + x).className = x === k ? "tile on" : "tile";
   }
 }
-function copyId(id){
-  var t = g(id).innerText;
-  if (!t) return;
-  var a = document.createElement("textarea");
-  a.value = t;
-  document.body.appendChild(a);
-  a.select();
-  document.execCommand("copy");
-  document.body.removeChild(a);
-  alert(bn ? "কপি হয়েছে!" : "Copied!");
-}
-function makePrompt(){
-  var tp = g("pr-i").value.trim() || "Digital Skills";
-  var m = g("pr-m").value;
-  var txt = m === "yt"
-    ? "Write a 45s viral video script on " + tp + " with a 3s hook, 3 steps, and 1 CTA."
-    : (m === "fb" ? "Write 3 short Facebook ad copies for " + tp + " with strong headlines." : "Create 1 Fiverr title, 5 SEO tags, and 3 FAQs for " + tp + ".");
-  show("pr-o", txt);
-}
-function makeSeo(){
-  var k = g("seo-i").value.trim();
-  if (!k) return;
-  var tag = k.toLowerCase().replace(/[^a-z0-9]+/g, "") || "skills";
-  show("seo-o", "1) " + k + " Step-by-Step Guide\n2) 5 " + k + " Mistakes\n#" + tag + " #tutorial #freelancing #tips");
-}
-function makeAd(){
-  var p = g("ad-p").value.trim();
-  if (!p) return;
-  var f = g("ad-f").value.trim() || "Special Offer";
-  show("ad-o", bn ? p + " নিতে চান?\nঅফার: " + f + "\nঅর্ডার করতে ইনবক্স করুন।" : "Need " + p + "?\nOffer: " + f + "\nMessage now to order.");
-}
-function makeFree(){
-  var sk = g("fr-s").value.trim() || "Design";
-  var r = parseFloat(g("fr-r").value || "50");
-  var c = parseFloat(g("fr-c").value || "10");
-  var net = r - (r * c / 100);
-  show("fr-o", "Hi, I can deliver " + sk + " within 24 hours.\nPrice: $" + r.toFixed(2) + " | Net: $" + net.toFixed(2));
-}
-function nextEng(){
-  engI = (engI + 1) % engList.length;
-  show("eng-o", engList[engI]);
-}
 async function getVid(){
   var u = g("v-u").value.trim();
   if (!u) return;
+  pingAd();
   g("v-hd").style.display = "none";
   g("v-mp").style.display = "none";
-  show("v-o", bn ? "প্রসেস হচ্ছে..." : "Processing...");
+  msg("v-o", isBn ? "প্রসেস হচ্ছে..." : "Processing...");
   try {
     var r = await fetch(P + "tikwm.com" + S + "api" + S + "?url=" + encodeURIComponent(u));
     var d = await r.json();
     if (d && d.code === 0 && d.data) {
-      links = [d.data.play || "", d.data.music || ""];
-      show("v-o", d.data.title || "Ready!");
+      vLinks = [d.data.play || "", d.data.music || ""];
+      msg("v-o", d.data.title || "Ready");
       g("v-hd").style.display = "block";
-      if (links[1]) g("v-mp").style.display = "block";
+      if (vLinks[1]) g("v-mp").style.display = "block";
       return;
     }
   } catch (e) {}
-  show("v-o", bn ? "পাবলিক TikTok লিংক দিন বা আবার চেষ্টা করুন" : "Use a public TikTok link or retry");
+  msg("v-o", isBn ? "পাবলিক TikTok লিংক দিন বা আবার চেষ্টা করুন" : "Use a public TikTok link or retry");
 }
-function openSaved(i){
-  if (links[i]) window.open(links[i], "_blank");
-}
-function readJob(inp){
-  var f = inp.files[0];
-  if (!f) return;
-  var r = new FileReader();
-  r.onload = function(e){ jobImg.src = e.target.result; };
-  r.readAsDataURL(f);
-}
-function cutJob(w, h){
-  if (!jobImg.src) { alert(bn ? "আগে ছবি নিন" : "Select photo first"); return; }
+function openV(i){ if (vLinks[i]) window.open(vLinks[i], "_blank"); }
+
+function fitJpeg(img, w, h, maxKb){
   var c = document.createElement("canvas");
   c.width = w; c.height = h;
   var x = c.getContext("2d");
   x.fillStyle = "#ffffff";
   x.fillRect(0, 0, w, h);
-  x.drawImage(jobImg, 0, 0, w, h);
-  var im = g("j-im");
-  im.src = c.toDataURL("image/jpeg", 0.86);
-  im.style.display = "block";
+  x.drawImage(img, 0, 0, w, h);
+  var q = 0.9, out = c.toDataURL("image/jpeg", q);
+  while (kbOf(out) > maxKb && q > 0.15) {
+    q -= 0.08;
+    out = c.toDataURL("image/jpeg", q);
+  }
+  return out;
+}
+function loadJob(inp){
+  var f = inp.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(e){ jImg.src = e.target.result; };
+  r.readAsDataURL(f);
+}
+function cutJob(w, h, maxKb, name){
+  if (!jImg.src) { msg("j-info", isBn ? "আগে একটি ছবি বাছাই করুন" : "Select a photo first"); return; }
+  pingAd();
+  var out = fitJpeg(jImg, w, h, maxKb);
+  g("j-im").src = out; g("j-im").style.display = "block";
+  g("j-dl").href = out; g("j-dl").download = name; g("j-dl").style.display = "block";
+  msg("j-info", w + "x" + h + " px • " + kbOf(out) + " KB");
+}
+function loadKb(inp){
+  var f = inp.files[0];
+  if (!f) return;
+  kOrig = Math.round(f.size / 102.4) / 10;
+  var r = new FileReader();
+  r.onload = function(e){ kImg.src = e.target.result; msg("k-info", "Original: " + kOrig + " KB"); };
+  r.readAsDataURL(f);
+}
+function shrinkKb(){
+  if (!kImg.src) return;
+  pingAd();
+  var lim = Math.max(10, parseFloat(g("k-max").value || "50"));
+  var scale = 1, out = "";
+  while (scale >= 0.25) {
+    out = fitJpeg(kImg, Math.max(80, Math.round(kImg.width * scale)), Math.max(80, Math.round(kImg.height * scale)), lim);
+    if (kbOf(out) <= lim) break;
+    scale -= 0.15;
+  }
+  g("k-im").src = out; g("k-im").style.display = "block";
+  g("k-dl").href = out; g("k-dl").download = "photo_" + Math.round(kbOf(out)) + "kb.jpg"; g("k-dl").style.display = "block";
+  msg("k-info", kOrig + " KB -> " + kbOf(out) + " KB");
+}
+function countPdf(inp){
+  pdfFiles = Array.prototype.slice.call(inp.files || []);
+  msg("d-info", pdfFiles.length + (isBn ? "টি ছবি নেওয়া হয়েছে" : " image(s) selected"));
+}
+function strBytes(s){
+  var a = new Uint8Array(s.length);
+  for (var i = 0; i < s.length; i++) a[i] = s.charCodeAt(i) & 255;
+  return a;
+}
+function b64Bytes(b64){
+  var bin = atob(b64), a = new Uint8Array(bin.length);
+  for (var i = 0; i < bin.length; i++) a[i] = bin.charCodeAt(i);
+  return a;
+}
+function readImgObj(f){
+  return new Promise(function(res){
+    var r = new FileReader();
+    r.onload = function(e){
+      var im = new Image();
+      im.onload = function(){
+        var sc = Math.min(1, 1200 / Math.max(im.width, im.height));
+        var w = Math.max(1, Math.round(im.width * sc)), h = Math.max(1, Math.round(im.height * sc));
+        var c = document.createElement("canvas");
+        c.width = w; c.height = h;
+        var x = c.getContext("2d");
+        x.fillStyle = "#ffffff";
+        x.fillRect(0, 0, w, h);
+        x.drawImage(im, 0, 0, w, h);
+        var du = c.toDataURL("image/jpeg", 0.82);
+        res({ w: w, h: h, bytes: b64Bytes(du.split(",")[1]) });
+      };
+      im.src = e.target.result;
+    };
+    r.readAsDataURL(f);
+  });
+}
+async function buildPdf(){
+  if (!pdfFiles.length) return;
+  pingAd();
+  msg("d-info", isBn ? "PDF তৈরি হচ্ছে..." : "Building PDF...");
+  var imgs = [];
+  for (var i = 0; i < pdfFiles.length; i++) imgs.push(await readImgObj(pdfFiles[i]));
+  var chunks = [], offs = [0], pos = 0;
+  function push(u8){ chunks.push(u8); pos += u8.length; }
+  function obj(id, head, bin){
+    offs[id] = pos;
+    push(strBytes(id + " 0 obj\n" + head + "\n"));
+    if (bin) { push(strBytes("stream\n")); push(bin); push(strBytes("\nendstream\n")); }
+    push(strBytes("endobj\n"));
+  }
+  push(strBytes("%PDF-1.3\n"));
+  var kids = [];
+  for (var p = 0; p < imgs.length; p++) kids.push((3 + p * 3) + " 0 R");
+  obj(1, "<< /Type /Catalog /Pages 2 0 R >>");
+  obj(2, "<< /Type /Pages /Kids [" + kids.join(" ") + "] /Count " + imgs.length + " >>");
+  for (var k = 0; k < imgs.length; k++) {
+    var im = imgs[k], pw = 595, ph = Math.max(200, Math.round(595 * im.h / im.w));
+    var pId = 3 + k * 3, cId = pId + 1, iId = pId + 2;
+    obj(pId, "<< /Type /Page /Parent 2 0 R /Resources << /XObject << /Im0 " + iId + " 0 R >> >> /MediaBox [0 0 " + pw + " " + ph + "] /Contents " + cId + " 0 R >>");
+    var draw = "q " + pw + " 0 0 " + ph + " 0 0 cm /Im0 Do Q";
+    obj(cId, "<< /Length " + draw.length + " >>", strBytes(draw));
+    obj(iId, "<< /Type /XObject /Subtype /Image /Width " + im.w + " /Height " + im.h + " /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length " + im.bytes.length + " >>", im.bytes);
+  }
+  var xrefPos = pos, total = 3 + imgs.length * 3;
+  var xr = "xref\n0 " + total + "\n0000000000 65535 f \n";
+  for (var n = 1; n < total; n++) xr += ("0000000000" + offs[n]).slice(-10) + " 00000 n \n";
+  xr += "trailer\n<< /Size " + total + " /Root 1 0 R >>\nstartxref\n" + xrefPos + "\n%%EOF";
+  push(strBytes(xr));
+  var blob = new Blob(chunks, { type: "application/pdf" });
+  g("d-dl").href = URL.createObjectURL(blob);
+  g("d-dl").style.display = "block";
+  msg("d-info", "PDF Ready (" + Math.round(blob.size / 1024) + " KB)");
 }
 function makeQr(){
   var t = g("q-t").value.trim(), pw = g("q-p").value.trim();
   if (!t) return;
-  var d = pw ? ("WIFI:T:WPA;S:" + t + ";P:" + pw + ";;") : t;
-  var im = g("q-im");
-  im.src = P + "qrserver.com" + S + "v1" + S + "create-qr-code" + S + "?size=240x240&data=" + encodeURIComponent(d);
-  im.style.display = "block";
+  pingAd();
+  var payload = pw ? ("WIFI:T:WPA;S:" + t + ";P:" + pw + ";;") : t;
+  g("q-im").src = P + "qrserver.com" + S + "v1" + S + "create-qr-code" + S + "?size=260x260&data=" + encodeURIComponent(payload);
+  g("q-im").style.display = "block";
 }
-function makePw(){
-  var ch = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#%&*!", s = "";
-  for (var i = 0; i < 14; i++) s += ch.charAt(Math.floor(Math.random() * ch.length));
-  show("pw-o", s);
+function loadCol(inp){
+  var f = inp.files[0];
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function(e){
+    cImg.onload = function(){
+      var c = g("c-can"), sc = Math.min(1, 320 / cImg.width);
+      c.width = Math.round(cImg.width * sc);
+      c.height = Math.round(cImg.height * sc);
+      c.getContext("2d").drawImage(cImg, 0, 0, c.width, c.height);
+      c.style.display = "block";
+    };
+    cImg.src = e.target.result;
+  };
+  r.readAsDataURL(f);
 }
-function makeAge(){
-  var v = g("dob").value;
-  if (!v) return;
-  var b = new Date(v), n = new Date();
-  var y = n.getFullYear() - b.getFullYear(), m = n.getMonth() - b.getMonth(), d = n.getDate() - b.getDate();
-  if (d < 0) { m--; d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
-  if (m < 0) { y--; m += 12; }
-  show("ag-o", y + "y " + m + "m " + d + "d");
+function pickCol(ev){
+  var c = g("c-can"), rect = c.getBoundingClientRect();
+  var px = Math.floor((ev.clientX - rect.left) * (c.width / rect.width));
+  var py = Math.floor((ev.clientY - rect.top) * (c.height / rect.height));
+  var d = c.getContext("2d").getImageData(px, py, 1, 1).data;
+  var hex = "#" + [d[0], d[1], d[2]].map(function(v){ return ("0" + v.toString(16)).slice(-2); }).join("").toUpperCase();
+  g("c-sw").style.background = hex;
+  g("c-sw").style.display = "block";
+  msg("c-out", hex + " • rgb(" + d[0] + ", " + d[1] + ", " + d[2] + ")");
 }
-function shareBot(){
+function shareMe(){
   var bu = P + "t.me" + S + "QuickSaveVideo26_bot";
   window.open(P + "t.me" + S + "share" + S + "url?url=" + encodeURIComponent(bu), "_blank");
 }
