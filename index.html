@@ -1,43 +1,40 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="bn">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-    <title>QuickSave Super App</title>
+    <title>QuickSave 15-in-1 NEW</title>
+    <link rel="manifest" href="/manifest.json">
+    <meta name="theme-color" content="#0284c7">
     <style>
         * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
-        body { font-family: sans-serif; background: #090b10; color: #fff; text-align: center; padding: 12px 12px 80px; margin: 0; }
-        .header { background: #131826; padding: 14px; border-radius: 18px; border: 1px solid #1f273d; margin-bottom: 14px; }
-        .header h2 { margin: 0; font-size: 19px; color: #38bdf8; }
-        .header p { margin: 3px 0 0; font-size: 11px; color: #94a3b8; }
-
-        .app-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px; }
-        .tile { background: #141927; border: 1.5px solid #1e263b; padding: 12px 4px; border-radius: 18px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-        .tile.active { background: #19243b; border-color: #38bdf8; }
-        .icon-box { width: 46px; height: 46px; border-radius: 14px; display: flex; align-items: center; justify-content: center; font-size: 22px; }
+        body { font-family: sans-serif; background: #090b10; color: #fff; text-align: center; padding: 12px 12px 82px; margin: 0; }
+        .top { background: linear-gradient(135deg, #0f172a, #1e1b4b); padding: 14px; border-radius: 18px; border: 1px solid #334155; margin-bottom: 12px; }
+        .top h2 { margin: 0; font-size: 18px; color: #38bdf8; }
+        .top p { margin: 4px 0 0; font-size: 11px; color: #cbd5e1; }
+        .grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 14px; }
+        .tile { background: #131927; border: 1.5px solid #1f293d; padding: 10px 4px; border-radius: 16px; cursor: pointer; display: flex; flex-direction: column; align-items: center; gap: 5px; }
+        .tile.active { background: #1b2842; border-color: #38bdf8; }
+        .ic { width: 40px; height: 40px; border-radius: 12px; display: flex; align-items: center; justify-content: center; font-size: 19px; }
         .c1 { background: #0284c7; } .c2 { background: #e11d48; } .c3 { background: #7c3aed; }
         .c4 { background: #059669; } .c5 { background: #d97706; } .c6 { background: #db2777; }
-        .t-name { font-size: 11px; font-weight: 700; color: #e2e8f0; }
-
-        .card { background: #111623; padding: 16px; border-radius: 20px; border: 1px solid #1e263b; margin-bottom: 14px; }
-        input[type="text"], textarea, select { width: 100%; padding: 13px; border-radius: 14px; border: 1.5px solid #232c42; background: #090c14; color: #fff; font-size: 14px; margin-bottom: 10px; }
-        
-        .btn { border: none; padding: 14px; font-size: 15px; font-weight: 700; border-radius: 50px; cursor: pointer; width: 100%; margin-top: 8px; color: #fff; display: block; text-decoration: none; }
+        .nm { font-size: 10.5px; font-weight: 700; color: #e2e8f0; }
+        .card { background: #111623; padding: 15px; border-radius: 18px; border: 1px solid #1f293d; margin-bottom: 12px; }
+        input, textarea, select { width: 100%; padding: 12px; border-radius: 12px; border: 1.5px solid #26324a; background: #090c14; color: #fff; font-size: 14px; margin-bottom: 9px; }
+        .btn { border: none; padding: 13px; font-size: 14px; font-weight: 700; border-radius: 50px; cursor: pointer; width: 100%; margin-top: 7px; color: #fff; display: block; }
         .btn:active { transform: scale(0.96); }
-        .b-blue { background: #0284c7; box-shadow: 0 4px 12px rgba(2,132,199,0.4); }
-        .b-green { background: #059669; box-shadow: 0 4px 12px rgba(5,150,105,0.4); }
-        .b-orange { background: #d97706; box-shadow: 0 4px 12px rgba(217,119,6,0.4); }
-        .b-share { background: linear-gradient(90deg, #7c3aed, #ec4899); margin-top: 0; }
-
-        .upload-box { display: block; background: #090c14; border: 2px dashed #2a3550; padding: 18px; border-radius: 16px; cursor: pointer; color: #38bdf8; font-weight: 700; margin-bottom: 10px; font-size: 13px; }
-        canvas, img.res-img { max-width: 100%; border-radius: 12px; margin-top: 10px; border: 1px solid #232c42; display: none; margin-left: auto; margin-right: auto; }
-        .f-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 8px; }
-        .f-btn { background: #1a2234; color: #cbd5e1; border: 1px solid #28344f; padding: 9px 4px; border-radius: 12px; font-size: 11px; font-weight: 700; cursor: pointer; }
-        .f-btn.selected { background: #059669; color: #fff; }
-        .font-row { background: #090c14; border: 1px solid #232c42; padding: 10px; border-radius: 12px; margin-top: 8px; display: flex; justify-content: space-between; align-items: center; }
-        .copy-btn { background: #10b981; color: #fff; border: none; padding: 6px 14px; border-radius: 20px; font-size: 11px; font-weight: 700; }
-        .hint { font-size: 12px; color: #38bdf8; margin-top: 10px; display: none; background: #090c14; padding: 10px; border-radius: 12px; }
-        .dock { position: fixed; bottom: 0; left: 0; right: 0; background: #0d111c; border-top: 1px solid #1e263b; padding: 10px 14px; z-index: 99; }
+        .b1 { background: #0284c7; } .b2 { background: #059669; } .b3 { background: #d97706; } .b4 { background: #db2777; }
+        .b-sh { background: linear-gradient(90deg, #7c3aed, #ec4899); margin-top: 0; }
+        .up { display: block; background: #090c14; border: 2px dashed #334155; padding: 16px; border-radius: 14px; cursor: pointer; color: #38bdf8; font-weight: 700; margin-bottom: 9px; font-size: 13px; }
+        canvas, img.res { max-width: 100%; border-radius: 12px; margin: 9px auto 0; border: 1px solid #26324a; display: none; }
+        .fg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; margin-top: 6px; }
+        .fb { background: #1a2234; color: #cbd5e1; border: 1px solid #2b3852; padding: 8px 4px; border-radius: 10px; font-size: 11px; font-weight: 700; cursor: pointer; }
+        .fb.sel { background: #059669; color: #fff; }
+        .row { background: #090c14; border: 1px solid #26324a; padding: 9px; border-radius: 10px; margin-top: 7px; display: flex; justify-content: space-between; align-items: center; font-size: 13px; word-break: break-all; }
+        .cp { background: #10b981; color: #fff; border: none; padding: 6px 12px; border-radius: 16px; font-size: 11px; font-weight: 700; margin-left: 8px; }
+        .out { background: #090c14; border: 1px solid #26324a; padding: 12px; border-radius: 12px; margin-top: 9px; font-size: 14px; color: #34d399; white-space: pre-wrap; word-break: break-word; line-height: 1.5; }
+        .hint { font-size: 12px; color: #38bdf8; margin-top: 9px; display: none; background: #090c14; padding: 9px; border-radius: 10px; }
+        .dock { position: fixed; bottom: 0; left: 0; right: 0; background: #0d111c; border-top: 1px solid #1f293d; padding: 10px 12px; z-index: 99; }
     </style>
     <script>
         var s1 = document.createElement('script'); s1.src = "https://" + "telegram.org" + "/js/telegram-web-app.js"; document.head.appendChild(s1);
@@ -46,254 +43,262 @@
 </head>
 <body>
 
-    <div class="header">
-        <h2>⚡ QuickSave Super App</h2>
-        <p>6-in-1 Smart Mobile Toolkit • 100% Free</p>
+    <div class="top">
+        <h2>⚡ QuickSave 15-in-1 (NEW)</h2>
+        <p>১৫টি ফ্রি স্মার্ট ও মজার মোবাইল টুল</p>
     </div>
 
-    <div class="app-grid">
-        <div id="nav-saver" class="tile active" onclick="showTab('saver')">
-            <div class="icon-box c1">🎬</div><span class="t-name">Video Saver</span>
-        </div>
-        <div id="nav-job" class="tile" onclick="showTab('job')">
-            <div class="icon-box c4">🪪</div><span class="t-name">Job Photo</span>
-        </div>
-        <div id="nav-pic" class="tile" onclick="showTab('pic')">
-            <div class="icon-box c5">🎨</div><span class="t-name">Pic Studio</span>
-        </div>
-        <div id="nav-pdf" class="tile" onclick="showTab('pdf')">
-            <div class="icon-box c2">📄</div><span class="t-name">Photo PDF</span>
-        </div>
-        <div id="nav-voice" class="tile" onclick="showTab('voice')">
-            <div class="icon-box c3">🎙️</div><span class="t-name">Voice Type</span>
-        </div>
-        <div id="nav-tools" class="tile" onclick="showTab('tools')">
-            <div class="icon-box c6">✨</div><span class="t-name">Bio & QR</span>
-        </div>
+    <div class="grid">
+        <div id="n-saver" class="tile active" onclick="tab('saver')"><div class="ic c1">🎬</div><span class="nm">Video Saver</span></div>
+        <div id="n-love" class="tile" onclick="tab('love')"><div class="ic c6">💖</div><span class="nm">Love Match</span></div>
+        <div id="n-spin" class="tile" onclick="tab('spin')"><div class="ic c5">🎡</div><span class="nm">Spin Wheel</span></div>
+        <div id="n-job" class="tile" onclick="tab('job')"><div class="ic c4">🪪</div><span class="nm">Job Photo</span></div>
+        <div id="n-pic" class="tile" onclick="tab('pic')"><div class="ic c5">🎨</div><span class="nm">Pic Studio</span></div>
+        <div id="n-pdf" class="tile" onclick="tab('pdf')"><div class="ic c2">📄</div><span class="nm">Photo PDF</span></div>
+        <div id="n-voice" class="tile" onclick="tab('voice')"><div class="ic c3">🎙️</div><span class="nm">Voice Type</span></div>
+        <div id="n-bio" class="tile" onclick="tab('bio')"><div class="ic c6">✨</div><span class="nm">Bio & QR</span></div>
+        <div id="n-wifi" class="tile" onclick="tab('wifi')"><div class="ic c1">📶</div><span class="nm">WiFi QR</span></div>
+        <div id="n-cv" class="tile" onclick="tab('cv')"><div class="ic c4">📋</div><span class="nm">CV Maker</span></div>
+        <div id="n-age" class="tile" onclick="tab('age')"><div class="ic c4">🎂</div><span class="nm">Age Calc</span></div>
+        <div id="n-pass" class="tile" onclick="tab('pass')"><div class="ic c3">🔐</div><span class="nm">Password</span></div>
+        <div id="n-wa" class="tile" onclick="tab('wa')"><div class="ic c4">💬</div><span class="nm">WhatsApp</span></div>
+        <div id="n-land" class="tile" onclick="tab('land')"><div class="ic c5">📐</div><span class="nm">Land Calc</span></div>
+        <div id="n-cash" class="tile" onclick="tab('cash')"><div class="ic c2">💸</div><span class="nm">Cash Out</span></div>
     </div>
 
-    <!-- 1. Video Saver -->
-    <div id="sec-saver" class="card">
-        <input type="text" id="v-url" placeholder="Paste TikTok, Facebook or Insta link...">
-        <button class="btn b-blue" onclick="getVideo()">🚀 Get Video Now</button>
-        <p id="v-load" style="display:none; color:#fbbf24; font-size:13px;">⏳ Processing...</p>
+    <div id="s-saver" class="card">
+        <input type="text" id="v-url" placeholder="TikTok, Facebook বা Instagram লিংক পেস্ট করুন">
+        <button class="btn b1" onclick="getVid()">🚀 ভিডিও আনুন</button>
+        <p id="v-load" style="display:none; color:#fbbf24; font-size:13px;">⏳ প্রসেস হচ্ছে...</p>
         <p id="v-err" style="color:#f87171; font-size:13px;"></p>
         <div id="v-res" style="display:none;">
             <p id="v-title" style="font-size:13px;"></p>
-            <button id="btn-hd" class="btn b-green">⬇️ Download HD Video</button>
-            <button id="btn-mp3" class="btn b-orange">🎵 Download Audio (MP3)</button>
+            <button id="b-hd" class="btn b2">⬇️ HD ভিডিও ডাউনলোড</button>
+            <button id="b-mp3" class="btn b3">🎵 অডিও (MP3) ডাউনলোড</button>
         </div>
     </div>
 
-    <!-- 2. Job Photo -->
-    <div id="sec-job" class="card" style="display:none;">
-        <label class="upload-box" for="j-in">🪪 Tap to Select Photo or Signature<input type="file" id="j-in" accept="image/*" style="display:none;" onchange="loadJob(event)"></label>
+    <div id="s-love" class="card" style="display:none;">
+        <input type="text" id="lv1" placeholder="আপনার নাম লিখুন">
+        <input type="text" id="lv2" placeholder="প্রিয়জন বা বন্ধুর নাম লিখুন">
+        <button class="btn b4" onclick="doLove()">💖 ম্যাচ স্কোর দেখুন</button>
+        <div id="lv-out" class="out" style="display:none;"></div>
+    </div>
+
+    <div id="s-spin" class="card" style="display:none;">
+        <textarea id="sp-in" rows="3">বিরিয়ানি, বার্গার, চা, ফুচকা, পিৎজা</textarea>
+        <button class="btn b3" onclick="doSpin()">🎡 চাকা ঘোরান</button>
+        <div id="sp-out" class="out" style="display:none;"></div>
+    </div>
+
+    <div id="s-job" class="card" style="display:none;">
+        <label class="up" for="j-in">🪪 ছবি বা স্বাক্ষর সিলেক্ট করুন<input type="file" id="j-in" accept="image/*" style="display:none;" onchange="loadJob(event)"></label>
         <canvas id="j-can"></canvas>
         <div id="j-ctrl" style="display:none;">
-            <button class="btn b-green" onclick="makeJob(300,300)">⬇️ Photo (300×300 px)</button>
-            <button class="btn b-orange" onclick="makeJob(300,80)">✍️ Signature (300×80 px)</button>
-            <button class="btn b-blue" onclick="makeJob(413,531)">🛂 Passport Size</button>
+            <button class="btn b2" onclick="makeJob(300,300)">⬇️ ছবি (300×300 px)</button>
+            <button class="btn b3" onclick="makeJob(300,80)">✍️ স্বাক্ষর (300×80 px)</button>
+            <button class="btn b1" onclick="makeJob(413,531)">🛂 পাসপোর্ট সাইজ</button>
         </div>
-        <img id="j-img" class="res-img">
-        <div id="j-hint" class="hint">✅ ছবি তৈরি হয়েছে! সেভ করতে ছবির ওপর চেপে ধরে "Save Image" চাপুন।</div>
+        <img id="j-img" class="res" alt="Job Photo">
+        <div id="j-hint" class="hint">✅ তৈরি হয়েছে! সেভ করতে ছবির ওপর চেপে ধরে "Save Image" চাপুন।</div>
     </div>
 
-    <!-- 3. Pic Studio -->
-    <div id="sec-pic" class="card" style="display:none;">
-        <label class="upload-box" for="p-in">🖼️ Tap to Select Photo<input type="file" id="p-in" accept="image/*" style="display:none;" onchange="loadPic(event)"></label>
+    <div id="s-pic" class="card" style="display:none;">
+        <label class="up" for="p-in">🖼️ গ্যালারি থেকে ছবি নিন<input type="file" id="p-in" accept="image/*" style="display:none;" onchange="loadPic(event)"></label>
         <canvas id="p-can"></canvas>
         <div id="p-ctrl" style="display:none;">
-            <input type="text" id="p-txt" placeholder="Write text on photo..." oninput="drawPic()">
-            <div class="f-grid">
-                <button class="f-btn selected" onclick="setF('none',this)">✨ Original</button>
-                <button class="f-btn" onclick="setF('brightness(120%) contrast(115%) saturate(130%)',this)">☀️ Vivid</button>
-                <button class="f-btn" onclick="setF('grayscale(100%)',this)">🖤 B&W</button>
-                <button class="f-btn" onclick="setF('sepia(70%)',this)">🌅 Vintage</button>
-                <button class="f-btn" onclick="setF('contrast(140%)',this)">🔥 Boost</button>
-                <button class="f-btn" onclick="setF('blur(1px) brightness(110%)',this)">🌸 Glow</button>
+            <input type="text" id="p-txt" placeholder="ছবির ওপর লেখা (ঐচ্ছিক)" oninput="drawPic()">
+            <div class="fg">
+                <button class="fb sel" onclick="setF('none',this)">Original</button>
+                <button class="fb" onclick="setF('brightness(120%) contrast(115%) saturate(130%)',this)">Vivid</button>
+                <button class="fb" onclick="setF('grayscale(100%)',this)">B&W</button>
+                <button class="fb" onclick="setF('sepia(70%)',this)">Vintage</button>
+                <button class="fb" onclick="setF('contrast(140%)',this)">Boost</button>
+                <button class="fb" onclick="setF('blur(1px) brightness(110%)',this)">Glow</button>
             </div>
-            <button class="btn b-green" onclick="savePic(0.92)">⬇️ Prepare HD Photo</button>
-            <button class="btn b-orange" onclick="savePic(0.45)">📉 Prepare Low KB Photo</button>
+            <button class="btn b2" onclick="savePic(0.92)">⬇️ HD ছবি তৈরি করুন</button>
+            <button class="btn b3" onclick="savePic(0.45)">📉 কম KB ছবি তৈরি করুন</button>
         </div>
-        <img id="p-img" class="res-img">
+        <img id="p-img" class="res" alt="Edited Photo">
         <div id="p-hint" class="hint">✅ এডিট শেষ! সেভ করতে ছবির ওপর চেপে ধরে "Save Image" চাপুন।</div>
     </div>
 
-    <!-- 4. Photo to PDF -->
-    <div id="sec-pdf" class="card" style="display:none;">
-        <label class="upload-box" for="pdf-in">📄 Select Photos to Convert PDF<input type="file" id="pdf-in" accept="image/*" multiple style="display:none;" onchange="prepPdf()"></label>
+    <div id="s-pdf" class="card" style="display:none;">
+        <label class="up" for="pdf-in">📄 PDF করার জন্য ছবি নিন<input type="file" id="pdf-in" accept="image/*" multiple style="display:none;" onchange="prepPdf()"></label>
         <p id="pdf-msg" style="color:#34d399; font-size:13px;"></p>
-        <button id="pdf-go" class="btn b-green" style="display:none;" onclick="makePdf()">⬇️ Create & Download PDF</button>
+        <button id="pdf-go" class="btn b2" style="display:none;" onclick="makePdf()">⬇️ PDF তৈরি ও ডাউনলোড</button>
     </div>
 
-    <!-- 5. Voice Typing -->
-    <div id="sec-voice" class="card" style="display:none;">
-        <select id="v-lang"><option value="bn-BD">🇧🇩 বাংলা (Bangla)</option><option value="en-US">🇺🇸 English</option></select>
-        <textarea id="v-box" rows="3" placeholder="Spoken text will appear here..."></textarea>
-        <button id="mic-b" class="btn b-blue" onclick="runVoice()">🎙️ Tap & Speak</button>
-        <button class="btn b-green" onclick="copyText('v-box')">📋 Copy Text</button>
+    <div id="s-voice" class="card" style="display:none;">
+        <select id="v-lang"><option value="bn-BD">বাংলা (Bangla)</option><option value="en-US">English</option></select>
+        <textarea id="v-box" rows="3" placeholder="কথা বললে এখানে লেখা উঠবে..."></textarea>
+        <button id="mic-b" class="btn b1" onclick="runVoice()">🎙️ চাপ দিয়ে কথা বলুন</button>
+        <button class="btn b2" onclick="copyEl('v-box')">📋 লেখা কপি করুন</button>
     </div>
 
-    <!-- 6. Bio & QR -->
-    <div id="sec-tools" class="card" style="display:none;">
-        <input type="text" id="st-in" placeholder="Type name for Stylish Bio..." oninput="doStyle()">
+    <div id="s-bio" class="card" style="display:none;">
+        <input type="text" id="st-in" placeholder="স্টাইলিশ নামের জন্য নাম লিখুন" oninput="doStyle()">
         <div id="st-out"></div>
-        <hr style="border-color:#1e263b; margin:16px 0;">
-        <input type="text" id="qr-in" placeholder="Enter link or text for QR...">
-        <button class="btn b-blue" onclick="doQR()">⚡ Generate QR Code</button>
-        <img id="qr-img" class="res-img">
-        <div id="qr-hint" class="hint">✅ QR তৈরি! সেভ করতে ছবির ওপর চেপে ধরে "Save Image" চাপুন।</div>
+        <hr style="border-color:#1f293d; margin:14px 0;">
+        <input type="text" id="qr-in" placeholder="QR কোডের জন্য লিংক বা লেখা">
+        <button class="btn b1" onclick="doQR()">⚡ QR কোড বানান</button>
+        <img id="qr-img" class="res" alt="QR Code">
+        <div id="qr-hint" class="hint">✅ তৈরি হয়েছে! সেভ করতে ছবির ওপর চেপে ধরে "Save Image" চাপুন।</div>
+    </div>
+
+    <div id="s-wifi" class="card" style="display:none;">
+        <input type="text" id="wf-n" placeholder="WiFi নাম (SSID)">
+        <input type="text" id="wf-p" placeholder="WiFi পাসওয়ার্ড">
+        <button class="btn b1" onclick="doWifi()">📶 WiFi QR কার্ড বানান</button>
+        <img id="wf-img" class="res" alt="WiFi QR">
+        <div id="wf-hint" class="hint">✅ স্ক্যান করলেই WiFi কানেক্ট হবে! সেভ করতে ছবিতে চেপে ধরুন।</div>
+    </div>
+
+    <div id="s-cv" class="card" style="display:none;">
+        <input type="text" id="cv-n" placeholder="পূর্ণ নাম">
+        <input type="text" id="cv-c" placeholder="মোবাইল ও ইমেইল">
+        <input type="text" id="cv-e" placeholder="শিক্ষাগত যোগ্যতা">
+        <input type="text" id="cv-s" placeholder="দক্ষতা (Skills)">
+        <button class="btn b2" onclick="doCV()">📋 CV তৈরি করুন</button>
+        <div id="cv-out" class="out" style="display:none; text-align:left;"></div>
+        <button id="cv-cp" class="btn b3" style="display:none;" onclick="cp(document.getElementById('cv-out').innerText)">📋 CV কপি করুন</button>
+    </div>
+
+    <div id="s-age" class="card" style="display:none;">
+        <input type="date" id="dob">
+        <button class="btn b2" onclick="doAge()">🎂 বয়স হিসাব করুন</button>
+        <div id="age-out" class="out" style="display:none;"></div>
+    </div>
+
+    <div id="s-pass" class="card" style="display:none;">
+        <select id="pw-l">
+            <option value="10">10 অক্ষরের পাসওয়ার্ড</option>
+            <option value="14" selected>14 অক্ষরের শক্তিশালী পাসওয়ার্ড</option>
+            <option value="18">18 অক্ষরের আল্ট্রা পাসওয়ার্ড</option>
+        </select>
+        <button class="btn b1" onclick="doPass()">🔐 পাসওয়ার্ড বানান</button>
+        <div id="pw-out" class="out" style="display:none;"></div>
+        <button id="pw-cp" class="btn b2" style="display:none;" onclick="cp(document.getElementById('pw-out').innerText)">📋 কপি করুন</button>
+    </div>
+
+    <div id="s-wa" class="card" style="display:none;">
+        <input type="tel" id="wa-n" placeholder="মোবাইল নম্বর (017XXXXXXXX)">
+        <input type="text" id="wa-m" placeholder="মেসেজ (ঐচ্ছিক)">
+        <button class="btn b2" onclick="doWA()">💬 সেভ ছাড়াই WhatsApp খুলুন</button>
+    </div>
+
+    <div id="s-land" class="card" style="display:none;">
+        <input type="number" id="l-sf" placeholder="জমির আয়তন (বর্গফুট)">
+        <button class="btn b2" onclick="doLand()">📐 শতাংশ, কাঠা ও বিঘা দেখুন</button>
+        <div id="l-out" class="out" style="display:none;"></div>
+    </div>
+
+    <div id="s-cash" class="card" style="display:none;">
+        <input type="number" id="c-a" placeholder="টাকার পরিমাণ">
+        <select id="c-r">
+            <option value="18.5">bKash App (18.50 / হাজার)</option>
+            <option value="14.9">bKash Priyo Agent (14.90 / হাজার)</option>
+            <option value="11.49">Nagad App (11.49 / হাজার)</option>
+            <option value="15">Nagad USSD *167# (15.00 / হাজার)</option>
+            <option value="16.7">Rocket Agent (16.70 / হাজার)</option>
+        </select>
+        <button class="btn b3" onclick="doCash()">💸 চার্জ হিসাব করুন</button>
+        <div id="c-out" class="out" style="display:none;"></div>
     </div>
 
     <div class="dock">
-        <button class="btn b-share" onclick="shareApp()">📤 Share App with Friends</button>
+        <button class="btn b-sh" onclick="shareApp()">📤 Share 15-in-1 App</button>
     </div>
 
     <script>
+        var list = ['saver','love','spin','job','pic','pdf','voice','bio','wifi','cv','age','pass','wa','land','cash'];
         function ad() { if (typeof show_12530696 === 'function') show_12530696().catch(function(){}); }
-        function openLink(u) { (window.Telegram && Telegram.WebApp && Telegram.WebApp.openLink) ? Telegram.WebApp.openLink(u) : window.open(u, '_blank'); }
+        function go(u) { (window.Telegram && Telegram.WebApp && Telegram.WebApp.openLink) ? Telegram.WebApp.openLink(u) : window.open(u, '_blank'); }
+        function cp(s) { ad(); var e = document.createElement('textarea'); e.value = s; document.body.appendChild(e); e.select(); document.execCommand('copy'); document.body.removeChild(e); alert('কপি হয়েছে!'); }
+        function copyEl(id) { cp(document.getElementById(id).value); }
 
-        function showTab(t) {
-            ['saver','job','pic','pdf','voice','tools'].forEach(x => {
-                document.getElementById('nav-'+x).classList.remove('active');
-                document.getElementById('sec-'+x).style.display = 'none';
+        function tab(k) {
+            list.forEach(function(x) {
+                document.getElementById('n-' + x).classList.remove('active');
+                document.getElementById('s-' + x).style.display = 'none';
             });
-            document.getElementById('nav-'+t).classList.add('active');
-            document.getElementById('sec-'+t).style.display = 'block';
+            document.getElementById('n-' + k).classList.add('active');
+            document.getElementById('s-' + k).style.display = 'block';
         }
 
-        var vidUrl = "", audUrl = "";
-        async function getVideo() {
-            var u = document.getElementById('v-url').value.trim();
-            var err = document.getElementById('v-err'); err.innerText = "";
-            if (!u) { err.innerText = "⚠️ Paste a video link first!"; return; }
+        var vUrl = '', aUrl = '';
+        async function getVid() {
+            var u = document.getElementById('v-url').value.trim(), err = document.getElementById('v-err');
+            err.innerText = '';
+            if (!u) { err.innerText = 'আগে ভিডিও লিংক দিন'; return; }
             ad();
             document.getElementById('v-load').style.display = 'block';
             document.getElementById('v-res').style.display = 'none';
-
-            if (u.includes("tiktok.com")) {
+            if (u.indexOf('tiktok.com') !== -1) {
                 try {
-                    var api = "https://" + "tikwm.com" + "/api/?url=" + encodeURIComponent(u);
-                    var r = await fetch(api); var d = await r.json();
+                    var r = await fetch('https://' + 'tikwm.com' + '/api/?url=' + encodeURIComponent(u));
+                    var d = await r.json();
                     document.getElementById('v-load').style.display = 'none';
                     if (d && d.code === 0) {
-                        document.getElementById('v-title').innerText = d.data.title || "Video Ready!";
-                        vidUrl = d.data.play; audUrl = d.data.music;
-                        document.getElementById('btn-mp3').style.display = 'block';
+                        document.getElementById('v-title').innerText = d.data.title || 'ভিডিও প্রস্তুত';
+                        vUrl = d.data.play; aUrl = d.data.music;
+                        document.getElementById('b-mp3').style.display = 'block';
                         document.getElementById('v-res').style.display = 'block';
                         return;
                     }
-                } catch(e) {}
+                } catch (e) {}
             }
             try {
-                var cApi = "https://" + "api.cobalt.tools" + "/";
-                var r2 = await fetch(cApi, { method:"POST", headers:{"Accept":"application/json","Content-Type":"application/json"}, body:JSON.stringify({url:u}) });
+                var r2 = await fetch('https://' + 'api.cobalt.tools' + '/', { method: 'POST', headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' }, body: JSON.stringify({ url: u }) });
                 var d2 = await r2.json();
                 document.getElementById('v-load').style.display = 'none';
                 if (d2 && (d2.url || (d2.picker && d2.picker[0]))) {
-                    vidUrl = d2.url || d2.picker[0].url;
-                    document.getElementById('v-title').innerText = "Video Ready!";
-                    document.getElementById('btn-mp3').style.display = 'none';
+                    vUrl = d2.url || d2.picker[0].url;
+                    document.getElementById('v-title').innerText = 'ভিডিও প্রস্তুত';
+                    document.getElementById('b-mp3').style.display = 'none';
                     document.getElementById('v-res').style.display = 'block';
-                } else { err.innerText = "❌ Video not found or private!"; }
-            } catch(e) { document.getElementById('v-load').style.display = 'none'; err.innerText = "⚠️ Try again!"; }
+                } else { err.innerText = 'ভিডিও পাওয়া যায়নি বা প্রাইভেট'; }
+            } catch (e) { document.getElementById('v-load').style.display = 'none'; err.innerText = 'আবার চেষ্টা করুন'; }
         }
-        document.getElementById('btn-hd').onclick = function() { if(vidUrl) openLink(vidUrl); };
-        document.getElementById('btn-mp3').onclick = function() { if(audUrl) openLink(audUrl); };
+        document.getElementById('b-hd').onclick = function() { if (vUrl) go(vUrl); };
+        document.getElementById('b-mp3').onclick = function() { if (aUrl) go(aUrl); };
+
+        function doLove() {
+            var a = document.getElementById('lv1').value.trim(), b = document.getElementById('lv2').value.trim();
+            if (!a || !b) return;
+            ad();
+            var k = [a.toLowerCase(), b.toLowerCase()].sort().join('+'), s = 0;
+            for (var i = 0; i < k.length; i++) s += k.charCodeAt(i) * (i + 3);
+            var p = 55 + (s % 45), m = p >= 90 ? 'দারুণ জুটি!' : (p >= 75 ? 'চমৎকার বোঝাপড়া!' : 'মিষ্টি বন্ধুত্ব!');
+            var o = document.getElementById('lv-out');
+            o.style.display = 'block';
+            o.innerText = a + ' ❤️ ' + b + '\nম্যাচ স্কোর: ' + p + '%\n' + m;
+        }
+        function doSpin() {
+            var arr = document.getElementById('sp-in').value.split(',').map(function(x) { return x.trim(); }).filter(Boolean);
+            if (!arr.length) return;
+            ad();
+            var o = document.getElementById('sp-out');
+            o.style.display = 'block';
+            o.innerText = '🎉 বিজয়ী অপশন:\n' + arr[Math.floor(Math.random() * arr.length)];
+        }
 
         var jImg = new Image();
         function loadJob(e) {
-            var f = e.target.files[0]; if(!f) return;
+            var f = e.target.files[0]; if (!f) return;
             var r = new FileReader();
             r.onload = function(ev) {
                 jImg.onload = function() {
-                    var c = document.getElementById('j-can'); c.style.display='block'; c.width=200; c.height=200;
-                    c.getContext('2d').drawImage(jImg,0,0,200,200);
-                    document.getElementById('j-ctrl').style.display='block';
+                    var c = document.getElementById('j-can'); c.style.display = 'block'; c.width = 200; c.height = 200;
+                    c.getContext('2d').drawImage(jImg, 0, 0, 200, 200);
+                    document.getElementById('j-ctrl').style.display = 'block';
                 };
                 jImg.src = ev.target.result;
-            }; r.readAsDataURL(f);
-        }
-        function makeJob(w,h) {
-            ad();
-            var c = document.createElement('canvas'); c.width=w; c.height=h;
-            var ctx = c.getContext('2d'); ctx.fillStyle="#fff"; ctx.fillRect(0,0,w,h); ctx.drawImage(jImg,0,0,w,h);
-            var im = document.getElementById('j-img'); im.src = c.toDataURL('image/jpeg',0.85); im.style.display='block';
-            document.getElementById('j-hint').style.display='block';
-        }
-
-        var pImg = new Image(), curF = 'none';
-        function loadPic(e) {
-            var f = e.target.files[0]; if(!f) return;
-            var r = new FileReader();
-            r.onload = function(ev) {
-                pImg.onload = function() { document.getElementById('p-can').style.display='block'; document.getElementById('p-ctrl').style.display='block'; drawPic(); };
-                pImg.src = ev.target.result;
-            }; r.readAsDataURL(f);
-        }
-        function setF(f, b) { curF=f; document.querySelectorAll('.f-btn').forEach(x=>x.classList.remove('selected')); b.classList.add('selected'); drawPic(); }
-        function drawPic() {
-            var c = document.getElementById('p-can'), ctx = c.getContext('2d');
-            c.width = pImg.width; c.height = pImg.height; ctx.filter = curF; ctx.drawImage(pImg,0,0);
-            var t = document.getElementById('p-txt').value.trim();
-            if(t) { ctx.filter='none'; var sz=Math.max(24,Math.floor(c.width/15)); ctx.font="bold "+sz+"px sans-serif"; ctx.fillStyle="#fff"; ctx.textAlign="center"; ctx.fillText(t,c.width/2,c.height-sz); }
-        }
-        function savePic(q) { ad(); var im=document.getElementById('p-img'); im.src=document.getElementById('p-can').toDataURL('image/jpeg',q); im.style.display='block'; document.getElementById('p-hint').style.display='block'; }
-
-        function prepPdf() {
-            var n = document.getElementById('pdf-in').files.length;
-            if(n>0) { document.getElementById('pdf-msg').innerText = "✅ "+n+" photos selected"; document.getElementById('pdf-go').style.display='block'; }
-        }
-        function makePdf() {
-            ad();
-            var s = document.createElement('script');
-            s.src = "https://" + "cloudflare.com" + "/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js";
-            s.onload = async function() {
-                var files = document.getElementById('pdf-in').files;
-                var doc = new window.jspdf.jsPDF();
-                for(var i=0; i<files.length; i++) {
-                    var d = await new Promise(res=>{ var r=new FileReader(); r.onload=e=>res(e.target.result); r.readAsDataURL(files[i]); });
-                    if(i>0) doc.addPage();
-                    doc.addImage(d,'JPEG',10,10,190,0);
-                }
-                doc.save('QuickSave.pdf');
             };
-            document.head.appendChild(s);
+            r.readAsDataURL(f);
         }
-
-        function runVoice() {
-            var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-            if(!SR) { openLink(window.location.href); return; }
+        function makeJob(w, h) {
             ad();
-            var rec = new SR(); rec.lang = document.getElementById('v-lang').value;
-            var b = document.getElementById('mic-b'); b.innerText = "🔴 Listening...";
-            rec.onresult = function(e) { document.getElementById('v-box').value += " " + e.results[0][0].transcript; };
-            rec.onerror = function() { openLink(window.location.href); };
-            rec.onend = function() { b.innerText = "🎙️ Tap & Speak"; };
-            rec.start();
-        }
-        function copyText(id) { var el=document.getElementById(id); el.select(); document.execCommand('copy'); alert("Copied!"); }
-
-        function doStyle() {
-            var t = document.getElementById('st-in').value.trim(), box = document.getElementById('st-out');
-            if(!t) { box.innerHTML=""; return; }
-            var arr = ["★彡["+t+"]彡★", "꧁༒☬"+t+"☬༒꧂", "⚡"+t.toUpperCase()+"⚡", "♛ "+t+" ♛"];
-            box.innerHTML = arr.map(s=>'<div class="font-row"><span>'+s+'</span><button class="copy-btn" onclick="cpStr(\''+s+'\')">Copy</button></div>').join('');
-        }
-        function cpStr(s) { ad(); var el=document.createElement('textarea'); el.value=s; document.body.appendChild(el); el.select(); document.execCommand('copy'); document.body.removeChild(el); alert("Copied: "+s); }
-
-        function doQR() {
-            var v = document.getElementById('qr-in').value.trim(); if(!v) return;
-            ad();
-            var im = document.getElementById('qr-img');
-            im.src = "https://" + "qrserver.com" + "/v1/create-qr-code/?size=250x250&data=" + encodeURIComponent(v);
-            im.style.display='block'; document.getElementById('qr-hint').style.display='block';
-        }
-
-        function shareApp() {
-            var u = "https://" + "t.me" + "/share/url?url=" + encodeURIComponent("https://" + "t.me" + "/QuickSaveVideo26_bot") + "&text=" + encodeURIComponent("6-in-1 Free Super App!");
-            (window.Telegram && Telegram.WebApp && Telegram.WebApp.openTelegramLink) ? Telegram.WebApp.openTelegramLink(u) : window.open(u,'_blank');
-        }
-    </script>
-</body>
-</html>
+            var c = document.createElement('canvas'); c.width = w; c.height = h;
+            var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, w, h); x.drawImage(jImg, 0, 0, w, h);
+            var im = document.getElementById('j-img'); im.src = c.toDataURL('image/jpeg', 0.85
