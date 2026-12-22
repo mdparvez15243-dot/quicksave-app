@@ -3,50 +3,59 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>QuickSave Global Super App</title>
+<title>QuickSave Pro Apps</title>
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-body{margin:0;padding:12px 12px 86px;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#172554 0%,#090d16 48%,#05070c 100%);color:#f8fafc;text-align:center}
-.top{background:rgba(15,23,42,.82);border:1px solid rgba(56,189,248,.28);border-radius:20px;padding:14px;margin-bottom:12px;backdrop-filter:blur(10px)}
+body{margin:0;padding:12px 12px 88px;font-family:system-ui,-apple-system,sans-serif;background:radial-gradient(circle at top,#1e1b4b 0%,#0b1120 46%,#04070f 100%);color:#f8fafc;text-align:center}
+.top{background:rgba(15,23,42,.88);border:1px solid rgba(56,189,248,.32);border-radius:22px;padding:14px;margin-bottom:12px;box-shadow:0 10px 28px rgba(0,0,0,.45)}
 .top-row{display:flex;justify-content:space-between;align-items:center;gap:8px}
 .brand{text-align:left}
-.brand h2{margin:0;font-size:18px;background:linear-gradient(90deg,#38bdf8,#a78bfa,#f472b6);-webkit-background-clip:text;color:transparent}
+.brand h2{margin:0;font-size:18px;font-weight:800;color:#38bdf8}
 .brand p{margin:3px 0 0;font-size:11px;color:#94a3b8}
-.lang-btn{border:1px solid #38bdf8;background:rgba(56,189,248,.14);color:#e0f2fe;padding:7px 11px;border-radius:20px;font-size:11px;font-weight:700;cursor:pointer}
-.vip-box{margin-top:10px;background:rgba(2,6,23,.7);border:1px solid rgba(250,204,21,.35);border-radius:14px;padding:10px;text-align:left}
+.lang-btn{border:1px solid #38bdf8;background:rgba(56,189,248,.16);color:#e0f2fe;padding:7px 12px;border-radius:99px;font-size:11px;font-weight:700;cursor:pointer}
+.vip-box{margin-top:10px;background:rgba(2,6,23,.75);border:1px solid rgba(250,204,21,.35);border-radius:14px;padding:10px;text-align:left}
 .vip-head{display:flex;justify-content:space-between;font-size:11.5px;font-weight:700;color:#fde047}
 .bar{height:7px;background:#1e293b;border-radius:99px;overflow:hidden;margin:7px 0}
 .fill{height:100%;width:0;background:linear-gradient(90deg,#f59e0b,#ec4899,#38bdf8);transition:width .25s}
 .vip-actions{display:flex;gap:6px}
-.mini{flex:1;border:none;border-radius:10px;padding:8px;font-size:11px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,#7c3aed,#ec4899)}
+.mini{flex:1;border:none;border-radius:10px;padding:9px;font-size:11px;font-weight:700;color:#fff;cursor:pointer;background:linear-gradient(90deg,#7c3aed,#ec4899)}
 .mini.alt{background:#1e293b;border:1px solid #334155}
-.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-.tile{background:rgba(15,23,42,.86);border:1.5px solid #1e293b;border-radius:16px;padding:10px 4px;color:#e2e8f0;font-size:11px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:5px;cursor:pointer}
-.tile.active{border-color:#38bdf8;background:linear-gradient(180deg,#172554,#0f172a);box-shadow:0 0 14px rgba(56,189,248,.22)}
-.ic{width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:18px;background:rgba(56,189,248,.14)}
-.card{background:rgba(15,23,42,.9);border:1px solid #1e293b;border-radius:18px;padding:14px;margin-bottom:12px}
-input,textarea,select{width:100%;padding:12px;border-radius:12px;border:1.5px solid #26324a;background:#070b14;color:#fff;font-size:14px;margin-bottom:9px}
-.btn{width:100%;border:none;border-radius:50px;padding:13px;font-size:14px;font-weight:700;color:#fff;background:linear-gradient(90deg,#0284c7,#2563eb);cursor:pointer;margin-top:6px}
-.b2{background:linear-gradient(90deg,#059669,#10b981)}
-.b3{background:linear-gradient(90deg,#d97706,#f59e0b)}
-.b4{background:linear-gradient(90deg,#db2777,#9333ea)}
-.up{display:block;border:2px dashed #334155;border-radius:14px;padding:15px;color:#38bdf8;font-size:13px;font-weight:700;background:#070b14;margin-bottom:9px;cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:13px}
+.tile{background:linear-gradient(180deg,#131c31 0%,#0c1322 100%);border:1.5px solid #1e293b;border-radius:18px;padding:11px 4px;color:#e2e8f0;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;cursor:pointer;transition:transform .12s,border-color .15s,box-shadow .15s;box-shadow:0 6px 14px rgba(0,0,0,.32)}
+.tile:active{transform:scale(.94)}
+.tile.active{border-color:#38bdf8;background:linear-gradient(180deg,#172554 0%,#0f172a 100%);box-shadow:0 0 16px rgba(56,189,248,.28)}
+.ic{width:42px;height:42px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:19px;box-shadow:inset 0 2px 4px rgba(255,255,255,.28),0 4px 10px rgba(0,0,0,.35)}
+.g1{background:linear-gradient(135deg,#0284c7,#38bdf8)}
+.g2{background:linear-gradient(135deg,#059669,#34d399)}
+.g3{background:linear-gradient(135deg,#d97706,#fbbf24)}
+.g4{background:linear-gradient(135deg,#7c3aed,#c084fc)}
+.g5{background:linear-gradient(135deg,#db2777,#f472b6)}
+.g6{background:linear-gradient(135deg,#e11d48,#fb7185)}
+.card{background:rgba(15,23,42,.92);border:1px solid #24324d;border-radius:20px;padding:15px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.35)}
+input,textarea,select{width:100%;padding:12px;border-radius:13px;border:1.5px solid #26324a;background:#060a12;color:#fff;font-size:14px;margin-bottom:9px;outline:none}
+input:focus,textarea:focus,select:focus{border-color:#38bdf8}
+.btn{width:100%;border:none;border-radius:99px;padding:13px;font-size:13.5px;font-weight:800;color:#fff;background:linear-gradient(90deg,#0284c7,#2563eb);cursor:pointer;margin-top:6px;box-shadow:0 4px 14px rgba(37,99,235,.35);transition:transform .1s}
+.btn:active{transform:scale(.96)}
+.b2{background:linear-gradient(90deg,#059669,#10b981);box-shadow:0 4px 14px rgba(16,185,129,.3)}
+.b3{background:linear-gradient(90deg,#d97706,#f59e0b);box-shadow:0 4px 14px rgba(245,158,11,.3)}
+.b4{background:linear-gradient(90deg,#db2777,#9333ea);box-shadow:0 4px 14px rgba(219,39,119,.35)}
+.up{display:block;border:2px dashed #38bdf8;border-radius:15px;padding:15px;color:#7dd3fc;font-size:13px;font-weight:700;background:#060a12;margin-bottom:9px;cursor:pointer}
 canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px solid #26324a;display:none}
 .fg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin-top:6px}
-.fb{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:8px 4px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer}
-.fb.sel{background:#059669;color:#fff}
-.out{background:#070b14;border:1px solid #26324a;border-radius:12px;padding:11px;margin-top:9px;font-size:13.5px;color:#34d399;white-space:pre-wrap;word-break:break-word}
-.row{background:#070b14;border:1px solid #26324a;border-radius:10px;padding:8px 10px;margin-top:7px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;gap:8px;word-break:break-all}
+.fb{background:#1e293b;color:#cbd5e1;border:1px solid #334155;padding:9px 4px;border-radius:10px;font-size:11px;font-weight:700;cursor:pointer}
+.fb.sel{background:#059669;color:#fff;border-color:#34d399}
+.out{background:#060a12;border:1px solid #26324a;border-radius:12px;padding:11px;margin-top:9px;font-size:13px;color:#34d399;white-space:pre-wrap;word-break:break-word;text-align:left;line-height:1.5}
+.row{background:#060a12;border:1px solid #26324a;border-radius:10px;padding:8px 10px;margin-top:7px;display:flex;justify-content:space-between;align-items:center;font-size:12.5px;gap:8px;word-break:break-all}
 .cp{border:none;border-radius:14px;background:#10b981;color:#fff;padding:6px 11px;font-size:11px;font-weight:700;cursor:pointer}
-.dock{position:fixed;bottom:0;left:0;right:0;background:rgba(9,13,22,.95);border-top:1px solid #1e293b;padding:10px 12px}
+.dock{position:fixed;bottom:0;left:0;right:0;background:rgba(9,13,22,.96);border-top:1px solid #1e293b;padding:10px 12px;backdrop-filter:blur(8px)}
 </style>
 </head>
 <body>
 <div class="top">
   <div class="top-row">
     <div class="brand">
-      <h2>QuickSave Global</h2>
-      <p id="sub-txt">Fast Free Tools for Everyone</p>
+      <h2>QuickSave Pro Apps</h2>
+      <p id="sub-txt">Paid Skills &amp; Pro Tools — Free</p>
     </div>
     <button type="button" class="lang-btn" id="lang-btn">বাংলা</button>
   </div>
@@ -64,15 +73,70 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
 </div>
 
 <div class="grid">
-  <button type="button" class="tile active" data-tab="saver"><span class="ic">🎬</span><span id="t-saver">Video Saver</span></button>
-  <button type="button" class="tile" data-tab="job"><span class="ic">🪪</span><span id="t-job">ID & Job Pic</span></button>
-  <button type="button" class="tile" data-tab="pic"><span class="ic">🎨</span><span id="t-pic">Pic Studio</span></button>
-  <button type="button" class="tile" data-tab="love"><span class="ic">💖</span><span id="t-love">Love Match</span></button>
-  <button type="button" class="tile" data-tab="qr"><span class="ic">📶</span><span id="t-qr">QR & WiFi</span></button>
-  <button type="button" class="tile" data-tab="util"><span class="ic">🔐</span><span id="t-util">Pass & Age</span></button>
+  <button type="button" class="tile active" data-tab="prompt"><span class="ic g1">🤖</span><span id="t-prompt">Prompt Lab</span></button>
+  <button type="button" class="tile" data-tab="seo"><span class="ic g2">📈</span><span id="t-seo">SEO &amp; Tags</span></button>
+  <button type="button" class="tile" data-tab="ads"><span class="ic g3">📣</span><span id="t-ads">Ad Copy</span></button>
+  <button type="button" class="tile" data-tab="free"><span class="ic g4">💼</span><span id="t-free">Freelance</span></button>
+  <button type="button" class="tile" data-tab="eng"><span class="ic g5">🗣️</span><span id="t-eng">Eng Practice</span></button>
+  <button type="button" class="tile" data-tab="type"><span class="ic g6">⌨️</span><span id="t-type">Typing Test</span></button>
+  <button type="button" class="tile" data-tab="saver"><span class="ic g1">🎬</span><span id="t-saver">Video Saver</span></button>
+  <button type="button" class="tile" data-tab="job"><span class="ic g2">🪪</span><span id="t-job">ID &amp; Job Pic</span></button>
+  <button type="button" class="tile" data-tab="pic"><span class="ic g3">🎨</span><span id="t-pic">Pic Studio</span></button>
+  <button type="button" class="tile" data-tab="love"><span class="ic g5">💖</span><span id="t-love">Love &amp; Bio</span></button>
+  <button type="button" class="tile" data-tab="qr"><span class="ic g4">📶</span><span id="t-qr">QR &amp; WiFi</span></button>
+  <button type="button" class="tile" data-tab="util"><span class="ic g6">🔐</span><span id="t-util">Pass &amp; Age</span></button>
 </div>
 
-<div id="s-saver" class="card">
+<div id="s-prompt" class="card">
+  <select id="pr-type">
+    <option value="yt">YouTube / Reels Viral Script</option>
+    <option value="ad">High-Converting Facebook Ad</option>
+    <option value="gig">Fiverr / Upwork Gig SEO</option>
+    <option value="eng">Spoken English Tutor Mode</option>
+  </select>
+  <input type="text" id="pr-topic" placeholder="Topic (e.g. Budget Phone Review)">
+  <button type="button" class="btn" id="btn-pr">Build Pro AI Prompt</button>
+  <div id="pr-out" class="out" style="display:none"></div>
+  <button type="button" class="btn b2" id="cp-pr" style="display:none">Copy Prompt</button>
+</div>
+
+<div id="s-seo" class="card" style="display:none">
+  <input type="text" id="seo-kw" placeholder="Main keyword (e.g. Digital Marketing)">
+  <button type="button" class="btn b2" id="btn-seo">Generate Titles &amp; Hashtags</button>
+  <div id="seo-out" class="out" style="display:none"></div>
+  <button type="button" class="btn" id="cp-seo" style="display:none">Copy SEO Pack</button>
+</div>
+
+<div id="s-ads" class="card" style="display:none">
+  <input type="text" id="ad-prod" placeholder="Product or service name">
+  <input type="text" id="ad-offer" placeholder="Price &amp; offer (e.g. 990 Tk, Free Delivery)">
+  <button type="button" class="btn b3" id="btn-ad">Write Sales Ad Copy</button>
+  <div id="ad-out" class="out" style="display:none"></div>
+  <button type="button" class="btn b2" id="cp-ad" style="display:none">Copy Ad Copy</button>
+</div>
+
+<div id="s-free" class="card" style="display:none">
+  <input type="text" id="fr-skill" placeholder="Your skill (e.g. Video Editing, Canva)">
+  <input type="number" id="fr-rate" placeholder="Project price (USD)">
+  <input type="number" id="fr-fee" placeholder="Platform fee %" value="10">
+  <button type="button" class="btn" id="btn-fr">Create Proposal &amp; Net Pay</button>
+  <div id="fr-out" class="out" style="display:none"></div>
+  <button type="button" class="btn b2" id="cp-fr" style="display:none">Copy Proposal</button>
+</div>
+
+<div id="s-eng" class="card" style="display:none">
+  <button type="button" class="btn b4" id="btn-eng">Next Daily English Lesson</button>
+  <div id="eng-out" class="out"></div>
+</div>
+
+<div id="s-type" class="card" style="display:none">
+  <div id="ty-target" class="out">Consistent daily practice builds real digital skills faster than luck.</div>
+  <textarea id="ty-in" rows="3" placeholder="Start typing the sentence above..."></textarea>
+  <button type="button" class="btn" id="btn-ty">Check WPM &amp; Accuracy</button>
+  <div id="ty-out" class="out" style="display:none"></div>
+</div>
+
+<div id="s-saver" class="card" style="display:none">
   <input type="text" id="v-url" placeholder="Paste TikTok, Facebook or Instagram link">
   <button type="button" class="btn" id="btn-vid">Get HD Video / MP3</button>
   <div id="v-msg" class="out" style="display:none"></div>
@@ -81,18 +145,18 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
 </div>
 
 <div id="s-job" class="card" style="display:none">
-  <label class="up" for="j-in" id="j-lbl">Select Photo or Signature<input type="file" id="j-in" accept="image/*" style="display:none"></label>
+  <label class="up" for="j-in">Select Photo or Signature<input type="file" id="j-in" accept="image/*" style="display:none"></label>
   <canvas id="j-can"></canvas>
   <div id="j-ctrl" style="display:none">
     <button type="button" class="btn b2" data-sz="300x300">Job Photo (300x300 px)</button>
     <button type="button" class="btn b3" data-sz="300x80">Signature (300x80 px)</button>
-    <button type="button" class="btn" data-sz="413x531">Global Passport (35x45 mm)</button>
+    <button type="button" class="btn" data-sz="413x531">Passport (35x45 mm)</button>
   </div>
   <img id="j-img" class="res" alt="ID Photo">
 </div>
 
 <div id="s-pic" class="card" style="display:none">
-  <label class="up" for="p-in" id="p-lbl">Choose Photo to Edit<input type="file" id="p-in" accept="image/*" style="display:none"></label>
+  <label class="up" for="p-in">Choose Photo to Edit<input type="file" id="p-in" accept="image/*" style="display:none"></label>
   <canvas id="p-can"></canvas>
   <div id="p-ctrl" style="display:none">
     <input type="text" id="p-txt" placeholder="Watermark text (optional)">
@@ -113,14 +177,14 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
 <div id="s-love" class="card" style="display:none">
   <input type="text" id="lv1" placeholder="Your name">
   <input type="text" id="lv2" placeholder="Partner or friend name">
-  <button type="button" class="btn b4" id="btn-love">Check Match Score</button>
+  <button type="button" class="btn b4" id="btn-love">Check Score &amp; Bio Fonts</button>
   <div id="lv-out" class="out" style="display:none"></div>
   <div id="st-out"></div>
 </div>
 
 <div id="s-qr" class="card" style="display:none">
   <input type="text" id="qr-in" placeholder="Link, text or WiFi name">
-  <input type="text" id="wf-p" placeholder="WiFi password (leave empty for normal QR)">
+  <input type="text" id="wf-p" placeholder="WiFi password (optional)">
   <button type="button" class="btn" id="btn-qr">Generate QR Card</button>
   <img id="qr-img" class="res" alt="QR">
 </div>
@@ -128,7 +192,7 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
 <div id="s-util" class="card" style="display:none">
   <select id="pw-l">
     <option value="12">12-char Strong Password</option>
-    <option value="16" selected>16-char Global Security</option>
+    <option value="16" selected>16-char Security Password</option>
   </select>
   <button type="button" class="btn" id="btn-pw">Generate Password</button>
   <div id="pw-out" class="out" style="display:none"></div>
@@ -138,12 +202,14 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
 </div>
 
 <div class="dock">
-  <button type="button" class="btn b4" id="dock-share" style="margin:0">Share Global App</button>
+  <button type="button" class="btn b4" id="dock-share" style="margin:0">Share Free Skill Hub</button>
 </div>
 
 <script>
 (function(){
   var P = String.fromCharCode(104,116,116,112,115,58,47,47);
+  var SL = String.fromCharCode(47);
+  function urlOf(host, path){ return P + host + (path ? SL + path : ""); }
   function $(id){ return document.getElementById(id); }
   function loadJs(u, z, cb){
     var e = document.createElement("script");
@@ -151,8 +217,8 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
     if (z) { e.setAttribute("data-zone", z); e.setAttribute("data-sdk", cb); }
     document.head.appendChild(e);
   }
-  loadJs(P + "telegram.org/js/telegram-web-app.js");
-  loadJs(P + "libtl.com", "12530696", "show_12530696");
+  loadJs(urlOf("telegram.org", "js" + SL + "telegram-web-app.js"));
+  loadJs(urlOf("libtl.com", "sdk.js"), "12530696", "show_12530696");
 
   function ad(){
     try { if (typeof window.show_12530696 === "function") window.show_12530696().catch(function(){}); } catch(e){}
@@ -163,88 +229,91 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
   }
   function copyVal(t){
     ad();
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(t).catch(function(){});
+    }
     var a = document.createElement("textarea");
     a.value = t;
     document.body.appendChild(a);
     a.select();
-    document.execCommand("copy");
+    try { document.execCommand("copy"); } catch(e){}
     document.body.removeChild(a);
     alert(lang === "bn" ? "কপি হয়েছে!" : "Copied!");
   }
 
-  var uid = localStorage.getItem("qs_uid");
-  if (!uid) { uid = "u" + Math.floor(100000 + Math.random() * 899999); localStorage.setItem("qs_uid", uid); }
+  var uid = localStorage.getItem("qs_uid") || ("u" + Math.floor(100000 + Math.random() * 899999));
+  localStorage.setItem("qs_uid", uid);
   var refCount = parseInt(localStorage.getItem("qs_ref") || "0", 10);
-  var refLink = P + "t.me/QuickSaveVideo26_bot?start=ref_" + uid;
+  var refLink = urlOf("t.me", "QuickSaveVideo26_bot") + "?start=ref_" + uid;
   var lang = "en";
-
+  var tabKeys = ["prompt","seo","ads","free","eng","type","saver","job","pic","love","qr","util"];
   var dict = {
     en: {
-      btn: "বাংলা", sub: "Fast Free Tools for Everyone",
-      vip: refCount >= 3 ? "VIP Unlocked (All Fonts & Filters)" : "Invite 3 friends to unlock VIP",
-      inv: "Invite Friend (+1)", cp: "Copy Link", dock: "Share Global App",
-      saver: "Video Saver", job: "ID & Job Pic", pic: "Pic Studio",
-      love: "Love Match", qr: "QR & WiFi", util: "Pass & Age"
+      btn: "বাংলা", sub: "Paid Skills & Pro Tools — Free",
+      inv: "Invite Friend (+1)", cp: "Copy Link", dock: "Share Free Skill Hub",
+      prompt: "Prompt Lab", seo: "SEO & Tags", ads: "Ad Copy", free: "Freelance",
+      eng: "Eng Practice", type: "Typing Test", saver: "Video Saver", job: "ID & Job Pic",
+      pic: "Pic Studio", love: "Love & Bio", qr: "QR & WiFi", util: "Pass & Age"
     },
     bn: {
-      btn: "EN", sub: "বাংলাদেশ ও বিশ্বের সবার ফ্রি টুল",
-      vip: refCount >= 3 ? "VIP আনলক সম্পন্ন!" : "৩ জন বন্ধুকে ইনভাইট করে VIP খুলুন",
-      inv: "বন্ধু ইনভাইট (+1)", cp: "লিংক কপি", dock: "অ্যাপটি শেয়ার করুন",
-      saver: "ভিডিও সেভার", job: "চাকরির ছবি", pic: "পিক স্টুডিও",
-      love: "লাভ ম্যাচ", qr: "QR ও WiFi", util: "পাস ও বয়স"
+      btn: "EN", sub: "পেইড কোর্সের কাজ ও টুলস — একদম ফ্রি",
+      inv: "বন্ধু ইনভাইট (+1)", cp: "লিংক কপি", dock: "ফ্রি স্কিল হাব শেয়ার করুন",
+      prompt: "প্রম্পট ল্যাব", seo: "SEO ও ট্যাগ", ads: "অ্যাড কপি", free: "ফ্রিল্যান্সিং",
+      eng: "ইংরেজি চর্চা", type: "টাইপিং টেস্ট", saver: "ভিডিও সেভার", job: "চাকরির ছবি",
+      pic: "পিক স্টুডিও", love: "লাভ ও বায়ো", qr: "QR ও WiFi", util: "পাস ও বয়স"
     }
   };
 
   function paintUI(){
-    dict.en.vip = refCount >= 3 ? "VIP Unlocked (All Fonts & Filters)" : "Invite 3 friends to unlock VIP";
-    dict.bn.vip = refCount >= 3 ? "VIP আনলক সম্পন্ন!" : "৩ জন বন্ধুকে ইনভাইট করে VIP খুলুন";
     var d = dict[lang];
     $("lang-btn").innerText = d.btn;
     $("sub-txt").innerText = d.sub;
-    $("vip-lbl").innerText = d.vip;
+    $("vip-lbl").innerText = refCount >= 3
+      ? (lang === "bn" ? "VIP আনলক সম্পন্ন!" : "VIP Unlocked (Pro Filters & Fonts)")
+      : (lang === "bn" ? "৩ জন বন্ধুকে ইনভাইট করে VIP খুলুন" : "Invite 3 friends to unlock VIP");
     $("vip-cnt").innerText = Math.min(refCount, 3) + "/3";
     $("vip-fill").style.width = Math.min(100, (refCount / 3) * 100) + "%";
     $("inv-btn").innerText = d.inv;
     $("cp-ref").innerText = d.cp;
     $("dock-share").innerText = d.dock;
-    ["saver","job","pic","love","qr","util"].forEach(function(k){ $("t-" + k).innerText = d[k]; });
+    tabKeys.forEach(function(k){ $("t-" + k).innerText = d[k]; });
   }
   paintUI();
 
-  $("lang-btn").addEventListener("click", function(){
-    lang = lang === "en" ? "bn" : "en";
-    paintUI();
-  });
+  function switchTab(k){
+    tabKeys.forEach(function(x){
+      $("s-" + x).style.display = x === k ? "block" : "none";
+    });
+    document.querySelectorAll(".tile").forEach(function(el){
+      el.classList.toggle("active", el.getAttribute("data-tab") === k);
+    });
+  }
 
   function doInvite(){
     ad();
     refCount = Math.min(3, refCount + 1);
     localStorage.setItem("qs_ref", String(refCount));
     paintUI();
-    var msg = lang === "bn" ? "ফ্রি ভিডিও ডাউনলোডার, চাকরির ছবি ও স্মার্ট টুলস!" : "Free HD Video Downloader, Passport Photo & Smart Tools!";
-    var su = P + "t.me/share/url?url=" + encodeURIComponent(refLink) + "&text=" + encodeURIComponent(msg);
+    var msg = lang === "bn" ? "AI প্রম্পট, SEO, ফ্রিল্যান্সিং ও ভিডিও টুলস একদম ফ্রি!" : "Free AI Prompts, SEO, Freelance Proposal & Media Tools!";
+    var su = urlOf("t.me", "share" + SL + "url") + "?url=" + encodeURIComponent(refLink) + "&text=" + encodeURIComponent(msg);
     if (window.Telegram && window.Telegram.WebApp && window.Telegram.WebApp.openTelegramLink) window.Telegram.WebApp.openTelegramLink(su);
     else window.open(su, "_blank");
   }
-  $("inv-btn").addEventListener("click", doInvite);
-  $("dock-share").addEventListener("click", doInvite);
-  $("cp-ref").addEventListener("click", function(){ copyVal(refLink); });
 
-  var tiles = document.querySelectorAll(".tile");
-  tiles.forEach(function(t){
-    t.addEventListener("click", function(){
-      var k = this.getAttribute("data-tab");
-      tiles.forEach(function(x){
-        x.classList.remove("active");
-        $("s-" + x.getAttribute("data-tab")).style.display = "none";
-      });
-      this.classList.add("active");
-      $("s-" + k).style.display = "block";
-    });
-  });
+  var lessons = [
+    "Could you share the project deadline?\nবাংলা: আপনি কি কাজের শেষ সময়টি জানাতে পারবেন?",
+    "I will send the updated file shortly.\nবাংলা: আমি কিছুক্ষণের মধ্যেই আপডেট করা ফাইলটি পাঠাচ্ছি।",
+    "Let me know if you need any revisions.\nবাংলা: কোনো পরিবর্তনের দরকার হলে আমাকে জানাবেন।",
+    "Thank you for your quick feedback.\nবাংলা: দ্রুত মতামত দেওয়ার জন্য ধন্যবাদ।"
+  ];
+  var lIdx = 0;
+  $("eng-out").innerText = lessons[0];
+
+  var tyStart = 0;
+  $("ty-in").addEventListener("focus", function(){ if (!tyStart) tyStart = Date.now(); });
 
   var hdUrl = "", mp3Url = "";
-  $("btn-vid").addEventListener("click", async function(){
+  async function fetchVideo(){
     var u = $("v-url").value.trim();
     if (!u) return;
     ad();
@@ -254,7 +323,7 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
     $("b-mp3").style.display = "none";
     if (u.indexOf("tiktok.com") !== -1) {
       try {
-        var r = await fetch(P + "tikwm.com" + encodeURIComponent(u));
+        var r = await fetch(urlOf("tikwm.com", "api" + SL) + "?url=" + encodeURIComponent(u));
         var d = await r.json();
         if (d && d.code === 0 && d.data) {
           hdUrl = d.data.play;
@@ -267,7 +336,7 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
       } catch(e){}
     }
     try {
-      var r2 = await fetch(P + "api.cobalt.tools/", {
+      var r2 = await fetch(urlOf("api.cobalt.tools", ""), {
         method: "POST",
         headers: { "Accept": "application/json", "Content-Type": "application/json" },
         body: JSON.stringify({ url: u })
@@ -283,9 +352,7 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
     } catch(e) {
       $("v-msg").innerText = lang === "bn" ? "আবার চেষ্টা করুন" : "Server busy, try again";
     }
-  });
-  $("b-hd").addEventListener("click", function(){ if (hdUrl) openExt(hdUrl); });
-  $("b-mp3").addEventListener("click", function(){ if (mp3Url) openExt(mp3Url); });
+  }
 
   var jImg = new Image();
   $("j-in").addEventListener("change", function(e){
@@ -295,141 +362,4 @@ canvas,img.res{max-width:100%;border-radius:12px;margin:9px auto 0;border:1px so
     r.onload = function(ev){
       jImg.onload = function(){
         var c = $("j-can");
-        c.style.display = "block";
-        c.width = 200;
-        c.height = 200;
-        c.getContext("2d").drawImage(jImg, 0, 0, 200, 200);
-        $("j-ctrl").style.display = "block";
-      };
-      jImg.src = ev.target.result;
-    };
-    r.readAsDataURL(f);
-  });
-  document.querySelectorAll("[data-sz]").forEach(function(b){
-    b.addEventListener("click", function(){
-      ad();
-      var p = this.getAttribute("data-sz").split("x");
-      var w = Number(p[0]), h = Number(p[1]);
-      var c = document.createElement("canvas");
-      c.width = w; c.height = h;
-      var x = c.getContext("2d");
-      x.fillStyle = "#ffffff";
-      x.fillRect(0, 0, w, h);
-      x.drawImage(jImg, 0, 0, w, h);
-      $("j-img").src = c.toDataURL("image/jpeg", 0.86);
-      $("j-img").style.display = "block";
-    });
-  });
-
-  var pImg = new Image(), curF = "none";
-  function drawPic(){
-    var c = $("p-can"), x = c.getContext("2d");
-    c.width = pImg.width; c.height = pImg.height;
-    x.filter = curF;
-    x.drawImage(pImg, 0, 0);
-    var t = $("p-txt").value.trim();
-    if (t) {
-      x.filter = "none";
-      var sz = Math.max(22, Math.floor(c.width / 15));
-      x.font = "bold " + sz + "px sans-serif";
-      x.fillStyle = "#ffffff";
-      x.textAlign = "center";
-      x.fillText(t, c.width / 2, c.height - sz);
-    }
-  }
-  $("p-in").addEventListener("change", function(e){
-    var f = e.target.files[0];
-    if (!f) return;
-    var r = new FileReader();
-    r.onload = function(ev){
-      pImg.onload = function(){
-        $("p-can").style.display = "block";
-        $("p-ctrl").style.display = "block";
-        drawPic();
-      };
-      pImg.src = ev.target.result;
-    };
-    r.readAsDataURL(f);
-  });
-  $("p-txt").addEventListener("input", drawPic);
-  document.querySelectorAll(".fb").forEach(function(b){
-    b.addEventListener("click", function(){
-      var f = this.getAttribute("data-f");
-      if (this.innerText.indexOf("VIP") !== -1 && refCount < 3) {
-        alert(lang === "bn" ? "আগে ৩ জন বন্ধুকে ইনভাইট করুন" : "Invite 3 friends first to unlock VIP");
-        return;
-      }
-      curF = f;
-      document.querySelectorAll(".fb").forEach(function(z){ z.classList.remove("sel"); });
-      this.classList.add("sel");
-      drawPic();
-    });
-  });
-  $("p-hd").addEventListener("click", function(){
-    ad();
-    $("p-img").src = $("p-can").toDataURL("image/jpeg", 0.92);
-    $("p-img").style.display = "block";
-  });
-  $("p-kb").addEventListener("click", function(){
-    ad();
-    $("p-img").src = $("p-can").toDataURL("image/jpeg", 0.45);
-    $("p-img").style.display = "block";
-  });
-
-  $("btn-love").addEventListener("click", function(){
-    var a = $("lv1").value.trim(), b = $("lv2").value.trim();
-    if (!a) return;
-    ad();
-    if (b) {
-      var k = [a.toLowerCase(), b.toLowerCase()].sort().join("+"), s = 0;
-      for (var i = 0; i < k.length; i++) s += k.charCodeAt(i) * (i + 3);
-      $("lv-out").style.display = "block";
-      $("lv-out").innerText = a + " + " + b + " = " + (55 + (s % 45)) + "%";
-    }
-    var box = $("st-out");
-    box.innerHTML = "";
-    var list = ["★彡[" + a + "]彡★", "⚡ " + a.toUpperCase() + " ⚡"];
-    if (refCount >= 3) list.push("♛ VIP " + a + " ♛");
-    list.forEach(function(st){
-      var row = document.createElement("div");
-      row.className = "row";
-      var sp = document.createElement("span");
-      sp.innerText = st;
-      var bt = document.createElement("button");
-      bt.type = "button";
-      bt.className = "cp";
-      bt.innerText = "Copy";
-      bt.addEventListener("click", function(){ copyVal(st); });
-      row.appendChild(sp);
-      row.appendChild(bt);
-      box.appendChild(row);
-    });
-  });
-
-  $("btn-qr").addEventListener("click", function(){
-    var v = $("qr-in").value.trim(), pw = $("wf-p").value.trim();
-    if (!v) return;
-    ad();
-    var data = pw ? ("WIFI:T:WPA;S:" + v + ";P:" + pw + ";;") : v;
-    $("qr-img").src = P + "qrserver.com" + encodeURIComponent(data);
-    $("qr-img").style.display = "block";
-  });
-
-  $("btn-pw").addEventListener("click", function(){
-    ad();
-    var l = parseInt($("pw-l").value, 10);
-    var ch = "ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnpqrstuvwxyz23456789@#%&*!";
-    var out = "";
-    for (var i = 0; i < l; i++) out += ch.charAt(Math.floor(Math.random() * ch.length));
-    $("pw-out").style.display = "block";
-    $("pw-out").innerText = out;
-  });
-
-  $("btn-age").addEventListener("click", function(){
-    var v = $("dob").value;
-    if (!v) return;
-    ad();
-    var b = new Date(v), n = new Date();
-    var y = n.getFullYear() - b.getFullYear(), m = n.getMonth() - b.getMonth(), d = n.getDate() - b.getDate();
-    if (d < 0) { m--; d += new Date(n.getFullYear(), n.getMonth(), 0).getDate(); }
-    if (m < 0) { y--; m
+        c.style.display = "block
