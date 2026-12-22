@@ -1,6 +1,62 @@
-<div id="grid15"></div>
+<!DOCTYPE html>
+<html lang="bn"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>QuickSave 15</title>
+<style>
+*{box-sizing:border-box}body{margin:0;padding:12px;font-family:sans-serif;background:#080c16;color:#fff;text-align:center}
+h2{margin:6px 0 12px;color:#38bdf8;font-size:18px}
+#g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+#g button{background:#152038;color:#fff;border:1.5px solid #2b3f6b;border-radius:14px;padding:12px 4px;font-size:11px;font-weight:700}
+#g button.on{background:#0284c7;border-color:#7dd3fc}
+#box{background:#11192c;border:1px solid #263659;border-radius:16px;padding:14px}
+input,button.a{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #334155;background:#070b14;color:#fff;font-size:14px}
+button.a{background:#059669;border:none;border-radius:99px;font-weight:700}
+img,canvas{max-width:100%;border-radius:10px;margin-top:8px}
+#res{margin-top:8px;color:#34d399;font-size:13px;white-space:pre-wrap}
+</style></head><body>
+<h2>QuickSave 15 Tools</h2>
+<div id="g"></div>
+<div id="box"></div>
 <script>
-const appIds=['fx','vid','job','kb','pdf','qr','col','aud','rot','scr','wm','sq','info','age','land'];
-grid15.innerHTML=appIds.map(k=>`<button type="button" onclick="openApp('${k}')">${k.toUpperCase()}</button>`).join('');
-function openApp(k){appIds.forEach(x=>{const el=document.getElementById('box-'+x);if(el)el.style.display=x===k?'block':'none';});}
-</script>
+var T=[["fx","FX Studio"],["vid","Video"],["job","Job Pic"],["kb","Photo KB"],["pdf","Img PDF"],["qr","WiFi QR"],["col","Color Pick"],["aud","Audio Info"],["rot","Rotate"],["scr","Screen Test"],["wm","Watermark"],["sq","Crop 1:1"],["info","Photo Info"],["age","Age Calc"],["land","Land Calc"]];
+var G=document.getElementById("g"),B=document.getElementById("box"),P="htt"+"ps://";
+T.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.id="t-"+x[0];b.innerText=x[1];b.onclick=function(){openT(x[0]);};G.appendChild(b);if(!i)b.className="on";});
+function imgDo(f,cb){var r=new FileReader();r.onload=function(e){var m=new Image();m.onload=function(){cb(m,f);};m.src=e.target.result;};r.readAsDataURL(f);}
+function openT(k){
+T.forEach(function(x){document.getElementById("t-"+x[0]).className=x[0]===k?"on":"";});
+var h={
+fx:'<input id="fi" type="file" accept="image/*"><button class="a" onclick="runFx()">Neon Filter</button><canvas id="cv"></canvas>',
+vid:'<input id="vu" placeholder="TikTok link"><button class="a" onclick="runVid()">Open Video</button>',
+job:'<input id="fi" type="file" accept="image/*"><button class="a" onclick="runCut(300,300)">Job 300x300</button><button class="a" onclick="runCut(300,80)">Sign 300x80</button><img id="im">',
+kb:'<input id="fi" type="file" accept="image/*"><input id="km" type="number" value="50"><button class="a" onclick="runKb()">Compress KB</button><img id="im">',
+pdf:'<input id="fi" type="file" accept="image/*" multiple><button class="a" onclick="runPdf()">Count Photos</button>',
+qr:'<input id="qt" placeholder="Link or WiFi name"><input id="qp" placeholder="WiFi pass"><button class="a" onclick="runQr()">Make QR</button><img id="im">',
+col:'<input id="fi" type="file" accept="image/*"><button class="a" onclick="runCol()">Center Color</button>',
+aud:'<input id="fi" type="file" accept="audio/*"><button class="a" onclick="runInf()">Audio Details</button>',
+rot:'<input id="fi" type="file" accept="image/*"><button class="a" onclick="runRot()">Rotate 90</button><canvas id="cv"></canvas>',
+scr:'<button class="a" onclick="document.body.style.background=document.body.style.background===\'red\'?\'#080c16\':\'red\'">Toggle Red Test</button>',
+wm:'<input id="fi" type="file" accept="image/*"><input id="wt" value="QuickSave"><button class="a" onclick="runWm()">Add Watermark</button><canvas id="cv"></canvas>',
+sq:'<input id="fi" type="file" accept="image/*"><button class="a" onclick="runSq()">Crop 1:1</button><canvas id="cv"></canvas>',
+info:'<input id="fi" type="file" accept="image/*"><button class="a" onclick="runInf()">File Details</button>',
+age:'<input id="db" type="date"><button class="a" onclick="runAge()">Calc Age</button>',
+land:'<input id="sf" type="number" placeholder="Square feet"><button class="a" onclick="runLand()">Calc Land</button>'
+};
+B.innerHTML=h[k]+'<div id="res"></div>';
+}
+function msg(t){document.getElementById("res").innerText=t;}
+function f0(){return document.getElementById("fi").files[0];}
+function runFx(){var f=f0();if(f)imgDo(f,function(m){var c=document.getElementById("cv");c.width=m.width;c.height=m.height;var x=c.getContext("2d");x.filter="contrast(150%) saturate(180%) hue-rotate(25deg)";x.drawImage(m,0,0);msg("Done");});}
+function runVid(){var u=document.getElementById("vu").value.trim();if(u)window.open(P+"tikwm.com"+encodeURIComponent(u),"_blank");}
+function runCut(w,h){var f=f0();if(f)imgDo(f,function(m){var c=document.createElement("canvas");c.width=w;c.height=h;var x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,w,h);x.drawImage(m,0,0,w,h);document.getElementById("im").src=c.toDataURL("image/jpeg",0.85);msg(w+"x"+h+" ready");});}
+function runKb(){var f=f0();if(f)imgDo(f,function(m){var c=document.createElement("canvas");c.width=Math.round(m.width*0.6);c.height=Math.round(m.height*0.6);c.getContext("2d").drawImage(m,0,0,c.width,c.height);var d=c.toDataURL("image/jpeg",0.45);document.getElementById("im").src=d;msg(Math.round(d.length*0.75/1024)+" KB");});}
+function runPdf(){msg(document.getElementById("fi").files.length+" file(s) ready");}
+function runQr(){var t=document.getElementById("qt").value.trim(),p=document.getElementById("qp").value.trim();if(t)document.getElementById("im").src=P+"qrserver.com"+encodeURIComponent(p?"WIFI:T:WPA;S:"+t+";P:"+p+";;":t);}
+function runCol(){var f=f0();if(f)imgDo(f,function(m){var c=document.createElement("canvas");c.width=m.width;c.height=m.height;var x=c.getContext("2d");x.drawImage(m,0,0);var d=x.getImageData(Math.floor(m.width/2),Math.floor(m.height/2),1,1).data;msg("rgb("+d[0]+","+d[1]+","+d[2]+")");});}
+function runInf(){var f=f0();if(f)msg(f.name+" • "+Math.round(f.size/1024)+" KB");}
+function runRot(){var f=f0();if(f)imgDo(f,function(m){var c=document.getElementById("cv");c.width=m.height;c.height=m.width;var x=c.getContext("2d");x.translate(c.width/2,c.height/2);x.rotate(Math.PI/2);x.drawImage(m,-m.width/2,-m.height/2);});}
+function runWm(){var f=f0();if(f)imgDo(f,function(m){var c=document.getElementById("cv");c.width=m.width;c.height=m.height;var x=c.getContext("2d");x.drawImage(m,0,0);x.fillStyle="rgba(255,255,255,.6)";x.font="bold 36px sans-serif";x.fillText(document.getElementById("wt").value,20,50);});}
+function runSq(){var f=f0();if(f)imgDo(f,function(m){var s=Math.min(m.width,m.height),c=document.getElementById("cv");c.width=s;c.height=s;c.getContext("2d").drawImage(m,(m.width-s)/2,(m.height-s)/2,s,s,0,0,s,s);});}
+function runAge(){var v=document.getElementById("db").value;if(v){var b=new Date(v),n=new Date();msg((n.getFullYear()-b.getFullYear())+" বছর");}}
+function runLand(){var s=parseFloat(document.getElementById("sf").value);if(s>0)msg("শতাংশ: "+(s/435.6).toFixed(2)+"\nকাঠা: "+(s/720).toFixed(2));}
+openT("fx");
+</script></body></html>
