@@ -1,55 +1,116 @@
 <!DOCTYPE html>
 <html lang="bn"><head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1">
-<title>QuickSave 15 Platform</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<title>QuickSave 15 App</title>
 <link rel="manifest" href="/manifest.json"><meta name="theme-color" content="#0284c7">
 <style>
-*{box-sizing:border-box}body{margin:0;padding:12px 12px 76px;font-family:sans-serif;background:#080c16;color:#fff;text-align:center}
-.top{background:#11192c;border:1px solid #2b3f6b;border-radius:16px;padding:12px;margin-bottom:11px}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;padding:12px 12px 82px;font-family:system-ui,sans-serif;background:radial-gradient(circle at top,#172554,#080c16 55%,#04060c);color:#fff;text-align:center}
+.top{background:#11192c;border:1px solid #2b3f6b;border-radius:18px;padding:12px;margin-bottom:12px}
 .top h2{margin:0;color:#38bdf8;font-size:18px}.top p{margin:3px 0 0;color:#94a3b8;font-size:11px}
-#g{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
-#g button{background:#152038;color:#fff;border:1.5px solid #2b3f6b;border-radius:14px;padding:11px 4px;font-size:11px;font-weight:700}
-#g button.on{background:#0284c7;border-color:#7dd3fc}
-#box{background:#11192c;border:1px solid #263659;border-radius:16px;padding:14px}
-input,button.a{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #334155;background:#070b14;color:#fff;font-size:14px}
-button.a{background:#059669;border:none;border-radius:99px;font-weight:700}
+#g{display:grid;grid-template-columns:repeat(3,1fr);gap:9px;margin-bottom:12px}
+.app{background:#11192c;border:1.5px solid #22304f;border-radius:18px;padding:10px 4px;color:#e2e8f0;font-size:10.5px;font-weight:700;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 6px 14px rgba(0,0,0,.35);transition:transform .1s,border-color .15s}
+.app:active{transform:scale(.93)}
+.app.on{background:#172554;border-color:#38bdf8;box-shadow:0 0 14px rgba(56,189,248,.3)}
+.ic{width:44px;height:44px;border-radius:14px;display:flex;align-items:center;justify-content:center;font-size:20px;box-shadow:inset 0 2px 4px rgba(255,255,255,.28),0 4px 10px rgba(0,0,0,.35)}
+#box{background:#11192c;border:1px solid #263659;border-radius:18px;padding:14px}
+input,textarea,select,button.a{width:100%;padding:12px;margin-top:8px;border-radius:12px;border:1px solid #334155;background:#070b14;color:#fff;font-size:14px}
+button.a{background:linear-gradient(90deg,#059669,#10b981);border:none;border-radius:99px;font-weight:800}
+button.b{background:linear-gradient(90deg,#0284c7,#2563eb)}
 img,canvas{max-width:100%;border-radius:10px;margin-top:8px}
 #res{margin-top:8px;color:#34d399;font-size:13px;white-space:pre-wrap;word-break:break-word}
-.dock{position:fixed;bottom:0;left:0;right:0;background:#090e1a;border-top:1px solid #22304f;padding:9px 12px}
-.dock button{width:100%;border:none;border-radius:99px;padding:12px;background:#7c3aed;color:#fff;font-weight:700;font-size:13px}
+.faq{text-align:left;background:#070b14;border:1px solid #22304f;border-radius:12px;padding:10px;margin-top:10px;font-size:12px;color:#cbd5e1;line-height:1.5}
+.dock{position:fixed;bottom:0;left:0;right:0;background:#090e1a;border-top:1px solid #22304f;padding:9px 12px;display:flex;gap:8px}
+.dock button{flex:1;border:none;border-radius:99px;padding:12px;background:#7c3aed;color:#fff;font-weight:800;font-size:13px}
+.dock button.sup{background:#0284c7}
 </style></head><body>
-<div class="top"><h2>QuickSave 15 Platform</h2><p>১৫টি ফ্রি স্মার্ট টুল • ওয়েব ও টেলিগ্রাম</p></div>
+<div class="top"><h2>QuickSave 15 App</h2><p>১৫টি মোবাইল অ্যাপ টুল ও সরাসরি সাপোর্ট</p></div>
 <div id="g"></div>
 <div id="box"></div>
-<div class="dock"><button type="button" onclick="shareP()">প্ল্যাটফর্মটি শেয়ার করুন</button></div>
+<div class="dock">
+  <button type="button" onclick="shareP()">শেয়ার করুন</button>
+  <button type="button" class="sup" onclick="openSup()">🎧 Support</button>
+</div>
 <script>
+var SUP_TG="prvez3",SUP_MAIL="mdparvez15243@gmail.com";
 var S=String.fromCharCode(47),P="htt"+"ps:"+S+S;
 var ad=document.createElement("script");ad.src=P+"libtl.com"+S+"sdk.js";ad.setAttribute("data-zone","12530696");ad.setAttribute("data-sdk","show_12530696");document.head.appendChild(ad);
 function ping(){try{if(window.show_12530696)window.show_12530696().catch(function(){});}catch(e){}}
-var T=[["fx","FX Studio"],["vid","Video"],["job","Job Pic"],["kb","Photo KB"],["pdf","Img PDF"],["qr","WiFi QR"],["col","Color Pick"],["aud","Audio Info"],["rot","Rotate"],["scr","Screen Test"],["wm","Watermark"],["sq","Crop 1:1"],["info","Photo Info"],["age","Age Calc"],["land","Land Calc"]];
+var T=[
+["fx","FX Studio","✨","#7c3aed,#ec4899"],
+["vid","Video","🎬","#0284c7,#38bdf8"],
+["job","Job Pic","🪪","#059669,#34d399"],
+["kb","Photo KB","📉","#d97706,#fbbf24"],
+["pdf","Img PDF","📄","#e11d48,#fb7185"],
+["qr","WiFi QR","📶","#4f46e5,#818cf8"],
+["col","Color Pick","🎯","#db2777,#f472b6"],
+["aud","Audio Info","🎵","#0891b2,#22d3ee"],
+["rot","Rotate","🔄","#16a34a,#4ade80"],
+["scr","Screen Test","📱","#ea580c,#fb923c"],
+["wm","Watermark","💧","#2563eb,#60a5fa"],
+["sq","Crop 1:1","⬛","#9333ea,#c084fc"],
+["info","Photo Info","ℹ️","#0d9488,#2dd4bf"],
+["age","Age Calc","🎂","#ca8a04,#facc15"],
+["land","Land Calc","📐","#65a30d,#a3e635"]
+];
 var G=document.getElementById("g"),B=document.getElementById("box");
-T.forEach(function(x,i){var b=document.createElement("button");b.type="button";b.id="t-"+x[0];b.innerText=x[1];b.onclick=function(){openT(x[0]);};G.appendChild(b);if(!i)b.className="on";});
+T.forEach(function(x,i){
+  var b=document.createElement("button");
+  b.type="button";b.id="t-"+x[0];b.className=i?"app":"app on";
+  b.innerHTML='<span class="ic" style="background:linear-gradient(135deg,'+x[3]+')">'+x[2]+'</span><span>'+x[1]+'</span>';
+  b.onclick=function(){openT(x[0]);};
+  G.appendChild(b);
+});
+function clearOn(){T.forEach(function(x){document.getElementById("t-"+x[0]).className="app";});}
 function imgDo(f,cb){var r=new FileReader();r.onload=function(e){var m=new Image();m.onload=function(){cb(m,f);};m.src=e.target.result;};r.readAsDataURL(f);}
 function openT(k){
-T.forEach(function(x){document.getElementById("t-"+x[0]).className=x[0]===k?"on":"";});
-var h={
-fx:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runFx()">Neon Filter</button><canvas id="cv"></canvas>',
-vid:'<input id="vu" placeholder="TikTok লিংক দিন"><button type="button" class="a" onclick="runVid()">Open Video</button>',
-job:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runCut(300,300)">Job 300x300</button><button type="button" class="a" onclick="runCut(300,80)">Sign 300x80</button><img id="im">',
-kb:'<input id="fi" type="file" accept="image/*"><input id="km" type="number" value="50"><button type="button" class="a" onclick="runKb()">Compress KB</button><img id="im">',
-pdf:'<input id="fi" type="file" accept="image/*" multiple><button type="button" class="a" onclick="runPdf()">Count Photos</button>',
-qr:'<input id="qt" placeholder="লিংক বা WiFi নাম"><input id="qp" placeholder="WiFi পাসওয়ার্ড"><button type="button" class="a" onclick="runQr()">Make QR</button><img id="im">',
-col:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runCol()">Center Color</button>',
-aud:'<input id="fi" type="file" accept="audio/*"><button type="button" class="a" onclick="runInf()">Audio Details</button>',
-rot:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runRot()">Rotate 90</button><canvas id="cv"></canvas>',
-scr:'<button type="button" class="a" onclick="ping();document.body.style.background=document.body.style.background===\'red\'?\'#080c16\':\'red\'">Toggle Red Test</button>',
-wm:'<input id="fi" type="file" accept="image/*"><input id="wt" value="QuickSave"><button type="button" class="a" onclick="runWm()">Add Watermark</button><canvas id="cv"></canvas>',
-sq:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runSq()">Crop 1:1</button><canvas id="cv"></canvas>',
-info:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runInf()">File Details</button>',
-age:'<input id="db" type="date"><button type="button" class="a" onclick="runAge()">Calc Age</button>',
-land:'<input id="sf" type="number" placeholder="বর্গফুট (Sq Ft)"><button type="button" class="a" onclick="runLand()">Calc Land</button>'
-};
-B.innerHTML=h[k]+'<div id="res"></div>';
+  clearOn();document.getElementById("t-"+k).className="app on";
+  var h={
+  fx:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runFx()">Neon Filter</button><canvas id="cv"></canvas>',
+  vid:'<input id="vu" placeholder="TikTok পাবলিক লিংক দিন"><button type="button" class="a" onclick="runVid()">Open Video</button>',
+  job:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runCut(300,300)">Job 300x300</button><button type="button" class="a" onclick="runCut(300,80)">Sign 300x80</button><img id="im">',
+  kb:'<input id="fi" type="file" accept="image/*"><input id="km" type="number" value="50"><button type="button" class="a" onclick="runKb()">Compress KB</button><img id="im">',
+  pdf:'<input id="fi" type="file" accept="image/*" multiple><button type="button" class="a" onclick="runPdf()">Count Photos</button>',
+  qr:'<input id="qt" placeholder="লিংক বা WiFi নাম"><input id="qp" placeholder="WiFi পাসওয়ার্ড"><button type="button" class="a" onclick="runQr()">Make QR</button><img id="im">',
+  col:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runCol()">Center Color</button>',
+  aud:'<input id="fi" type="file" accept="audio/*"><button type="button" class="a" onclick="runInf()">Audio Details</button>',
+  rot:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runRot()">Rotate 90</button><canvas id="cv"></canvas>',
+  scr:'<button type="button" class="a" onclick="ping();document.body.style.background=document.body.style.background===\'red\'?\'#080c16\':\'red\'">Toggle Red Test</button>',
+  wm:'<input id="fi" type="file" accept="image/*"><input id="wt" value="QuickSave"><button type="button" class="a" onclick="runWm()">Add Watermark</button><canvas id="cv"></canvas>',
+  sq:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runSq()">Crop 1:1</button><canvas id="cv"></canvas>',
+  info:'<input id="fi" type="file" accept="image/*"><button type="button" class="a" onclick="runInf()">File Details</button>',
+  age:'<input id="db" type="date"><button type="button" class="a" onclick="runAge()">Calc Age</button>',
+  land:'<input id="sf" type="number" placeholder="বর্গফুট (Sq Ft)"><button type="button" class="a" onclick="runLand()">Calc Land</button>'
+  };
+  B.innerHTML=h[k]+'<div id="res"></div>';
+}
+function openSup(){
+  clearOn();
+  B.innerHTML='<h3 style="margin:0 0 4px;color:#38bdf8;font-size:16px">🎧 Help & Support (@prvez3)</h3>'
+  +'<input id="sp-n" placeholder="আপনার নাম">'
+  +'<select id="sp-t"><option>বাটন বা টুল সমস্যা</option><option>ভিডিও ডাউনলোড সমস্যা</option><option>নতুন টুল অনুরোধ</option><option>ব্যবসায়িক যোগাযোগ</option></select>'
+  +'<textarea id="sp-m" rows="3" placeholder="সমস্যা বা পরামর্শ লিখুন..."></textarea>'
+  +'<button type="button" class="a b" onclick="sendSupTg()">Telegram-এ পাঠান (@prvez3)</button>'
+  +'<button type="button" class="a" onclick="sendSupMail()">Email-এ পাঠান</button>'
+  +'<div id="res"></div>'
+  +'<div class="faq"><b>যোগাযোগ:</b> @prvez3 • mdparvez15243@gmail.com<br><b>সাধারণ প্রশ্ন:</b><br>১. ছবি সেভ না হলে ছবির ওপর চেপে ধরে Save image চাপুন।<br>২. ভিডিও নামাতে পাবলিক TikTok লিংক দিন।<br>৩. হোম স্ক্রিনে রাখতে Chrome মেনু (⋮) থেকে Add to Home screen চাপুন।</div>';
+}
+function supText(){
+  var n=document.getElementById("sp-n").value.trim()||"User";
+  var t=document.getElementById("sp-t").value;
+  var m=document.getElementById("sp-m").value.trim()||"Support needed";
+  return "QuickSave Support\nName: "+n+"\nTopic: "+t+"\nMessage: "+m;
+}
+function sendSupTg(){
+  var txt=supText();
+  msg("সাপোর্ট মেসেজ @prvez3-এ খোলা হচ্ছে...");
+  var u=P+"t.me"+S+SUP_TG+"?text="+encodeURIComponent(txt);
+  if(window.Telegram&&window.Telegram.WebApp&&window.Telegram.WebApp.openTelegramLink){window.Telegram.WebApp.openTelegramLink(u);}else{window.open(u,"_blank");}
+}
+function sendSupMail(){
+  var txt=supText();
+  msg("ইমেইল ড্রাফট খোলা হচ্ছে (mdparvez15243@gmail.com)...");
+  window.location.href="mailto:"+SUP_MAIL+"?subject="+encodeURIComponent("QuickSave Support")+"&body="+encodeURIComponent(txt);
 }
 function msg(t){document.getElementById("res").innerText=t;}
 function f0(){return document.getElementById("fi").files[0];}
